@@ -1496,7 +1496,76 @@ git commit -m "feat: add form validation and the stubbed submit-form handoff fil
 
 **Interfaces:**
 - Consumes: `validateConsultation`, `validateCallback`, `submitForm` (Task 8); `Button` (Task 5); `contact` content (Task 6)
-- Produces: `<ConsultationForm />`, `<CallbackForm />`
+- Produces: `<ConsultationForm />`, `<CallbackForm />`, and
+  `useContactForm({ formName, validate, initialValues })` returning
+  `{ values, errors, status, serverError, update, handleSubmit }`
+
+**AMENDMENT — this supersedes the component code below wherever they conflict.**
+
+Both forms share an identical state machine: values, errors, status, server
+error, a change handler and a submit handler. Extract it into
+`src/components/forms/use-contact-form.js` and have both forms use it. Each
+form keeps its own fields, its own validation function, its own copy and its
+own success message.
+
+This extraction is warranted *because* there are two uses — the project's
+"no abstraction until used twice" guardrail is satisfied by it, not broken.
+
+```js
+"use client";
+
+import { useState } from "react";
+import { submitForm } from "@/lib/submit-form";
+
+export function useContactForm({ formName, validate, initialValues }) {
+  const [values, setValues] = useState(initialValues);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [serverError, setServerError] = useState("");
+
+  const update = (key) => (event) =>
+    setValues((v) => ({
+      ...v,
+      [key]: event.target.type === "checkbox" ? event.target.checked : event.target.value,
+    }));
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setServerError("");
+
+    const found = validate(values);
+    setErrors(found);
+    if (Object.keys(found).length > 0) return;
+
+    setStatus("sending");
+    const result = await submitForm(formName, values);
+
+    if (result.ok) {
+      setStatus("success");
+      setValues(initialValues);
+    } else {
+      setStatus("error");
+      setServerError(result.error);
+    }
+  }
+
+  return { values, errors, status, serverError, update, handleSubmit };
+}
+```
+
+Each form then reduces to fields plus copy, for example:
+
+```jsx
+  const { values, errors, status, serverError, update, handleSubmit } =
+    useContactForm({ formName: "consultation", validate: validateConsultation, initialValues: EMPTY });
+```
+
+The `inputClass` string is also identical in both forms — export it once from
+`use-contact-form.js` alongside the hook rather than repeating the literal.
+
+The tests in Step 1 are unchanged: they exercise the forms through their
+rendered output, so the refactor must not require touching them. If a test
+needs changing to accommodate the hook, the hook's boundary is wrong.
 
 - [ ] **Step 1: Write the failing test**
 
