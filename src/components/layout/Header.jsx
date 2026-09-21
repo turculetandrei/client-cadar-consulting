@@ -10,7 +10,11 @@ export default function Header() {
   return (
     <header className="border-line bg-surface/90 sticky top-0 z-40 border-b backdrop-blur">
       <Container className="flex h-20 items-center justify-between gap-4">
-        <Link href="/" aria-label={`${site.name} — pagina principală`} className="flex items-center">
+        <Link
+          href="/"
+          aria-label={`${site.name} — pagina principală`}
+          className="flex min-h-11 items-center"
+        >
           <Image
             src="/logo/logo-full.png"
             alt={site.name}

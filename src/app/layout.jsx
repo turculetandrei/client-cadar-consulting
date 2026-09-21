@@ -38,7 +38,7 @@ export default function RootLayout({ children }) {
       <body>
         <a
           href="#continut"
-          className="bg-brand text-surface sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:px-4 focus:py-2"
+          className="bg-brand text-surface sr-only min-h-11 focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:flex focus:min-h-11 focus:items-center focus:rounded focus:px-4 focus:py-2"
         >
           Sari la conținut
         </a>

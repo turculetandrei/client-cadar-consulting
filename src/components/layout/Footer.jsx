@@ -26,7 +26,10 @@ export default function Footer() {
             <ul className="text-muted flex flex-col gap-2">
               {site.phones.map((phone) => (
                 <li key={phone}>
-                  <a href={`tel:${phone.replace(/\s/g, "")}`} className="hover:text-brand transition-colors">
+                  <a
+                    href={`tel:${phone.replace(/\s/g, "")}`}
+                    className="hover:text-brand inline-flex min-h-11 items-center transition-colors"
+                  >
                     {phone}
                   </a>
                 </li>
@@ -41,12 +44,18 @@ export default function Footer() {
             <h2 className="text-ink mb-3 text-sm font-semibold">Informații</h2>
             <ul className="text-muted flex flex-col gap-2">
               <li>
-                <Link href="/politica-de-confidentialitate" className="hover:text-brand transition-colors">
+                <Link
+                  href="/politica-de-confidentialitate"
+                  className="hover:text-brand inline-flex min-h-11 items-center transition-colors"
+                >
                   Politica de confidențialitate
                 </Link>
               </li>
               <li>
-                <Link href="/termeni" className="hover:text-brand transition-colors">
+                <Link
+                  href="/termeni"
+                  className="hover:text-brand inline-flex min-h-11 items-center transition-colors"
+                >
                   Termeni și condiții
                 </Link>
               </li>

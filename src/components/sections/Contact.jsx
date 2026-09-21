@@ -24,7 +24,7 @@ export default function Contact() {
                   <a
                     key={phone}
                     href={`tel:${phone.replace(/\s/g, "")}`}
-                    className="hover:text-brand transition-colors"
+                    className="hover:text-brand inline-flex min-h-11 items-center transition-colors"
                   >
                     {phone}
                   </a>

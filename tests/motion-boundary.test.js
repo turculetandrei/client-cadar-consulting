@@ -44,9 +44,26 @@ describe("client/server boundary", () => {
 // during Task 12 and is easy to reintroduce from memory.
 describe("client component statics", () => {
   it("never reaches for a static property on a client component", () => {
+    // Derive the guarded names from the client directories themselves rather
+    // than hardcoding "Stagger" — otherwise a future FadeIn.Item or
+    // Reveal.Group reintroduces the same page-breaking bug untouched. The
+    // guard must cover the class, not the one instance that caused it.
+    const clientComponents = [
+      ...walk("src/components/motion"),
+      ...walk("src/components/forms"),
+    ]
+      .filter((f) => /\.jsx?$/.test(f))
+      .map((f) => path.basename(f).replace(/\.jsx?$/, ""))
+      .filter((name) => /^[A-Z]/.test(name));
+
+    expect(clientComponents.length).toBeGreaterThan(0);
+
+    // e.g. /\b(?:FadeIn|Reveal|Stagger)\.[A-Z]\w*/
+    const pattern = new RegExp(`\\b(?:${clientComponents.join("|")})\\.[A-Z]\\w*`);
+
     const offenders = walk("src")
       .filter((f) => /\.jsx?$/.test(f))
-      .filter((f) => /\bStagger\.Item\b/.test(readFileSync(f, "utf8")));
+      .filter((f) => pattern.test(readFileSync(f, "utf8")));
     expect(offenders).toEqual([]);
   });
 });
