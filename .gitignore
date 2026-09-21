@@ -20,9 +20,15 @@
 # production
 /build
 
+# editor
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
 # misc
 .DS_Store
 *.pem
+Thumbs.db
 
 # debug
 npm-debug.log*
@@ -39,6 +45,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# next.js generated agent instructions
+AGENTS.md
+CLAUDE.md
 
 # superpowers
 .superpowers/
