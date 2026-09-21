@@ -3,6 +3,7 @@ import FreeConsultation from "@/components/sections/FreeConsultation";
 import About from "@/components/sections/About";
 import Process from "@/components/sections/Process";
 import Services from "@/components/sections/Services";
+import Contact from "@/components/sections/Contact";
 
 export default function HomePage() {
   return (
@@ -12,6 +13,7 @@ export default function HomePage() {
       <About />
       <Process />
       <Services />
+      <Contact />
     </>
   );
 }
