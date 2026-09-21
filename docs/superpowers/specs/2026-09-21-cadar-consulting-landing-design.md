@@ -321,21 +321,67 @@ unbuilt would push design decisions onto a backend developer.
 
 ---
 
-## 9. Open items — client input required
+## 9. Open items
 
-These block completeness, not the build. Each is a known gap, not an oversight.
+### 9.1 Logo — resolved, use the supplied file
+
+**Decision (2026-09-21): build with `Logo.jpeg` as supplied.** No clean vector
+will be requested.
+
+The file is a presentation mockup — a photograph of printed paper, cream
+background, soft focus, no transparency — so it cannot be dropped into a header
+as-is. Implementation derives usable assets from it:
+
+1. Crop tightly to the wordmark, discarding the paper margins.
+2. **Knock out the background to transparency.** The source is favourable for
+   this: dark navy and bronze lettering on a smooth, evenly-lit cream field,
+   so a luminance-keyed alpha matte separates them cleanly. Output a
+   transparent PNG at 3× the largest rendered size.
+3. **Fallback if the matte is poor** (halos, fringing on the serifs): flatten
+   the background to exactly `--color-surface-alt` (`#F7F4EE`), the cream token
+   sampled from this same image, and **constrain the header and footer to
+   cream** so the logo's own background is invisible. This is the worse outcome
+   — it removes a colour choice from the design — so attempt the knockout first
+   and inspect the result at header size before settling.
+4. Derive a favicon from the "CADAR" wordmark alone at small sizes; the
+   "CONSULTING" line is illegible below ~64px.
+
+Output files keep the names in §3 (`logo-full.svg`, `logo-mark.svg`,
+`logo-on-dark.svg`). If a clean vector ever arrives it is a drop-in replacement
+at those paths, with the cream-background constraint then lifted.
+
+*Note: `logo-on-dark` cannot be produced faithfully from this source. Until a
+real asset exists, any dark section must avoid showing the logo.*
+
+### 9.2 Content slots — filled by someone else
+
+The following are **confirmed as out of our hands**; another party supplies
+them. They are not blockers and not oversights.
+
+| Item | Location |
+|---|---|
+| Email address | Contact section, footer |
+| Physical address | Contact section, footer |
+| Privacy policy text | `/politica-de-confidentialitate` |
+| Terms and conditions text | `/termeni` |
+| Company CUI / registration number | Footer |
+
+**Convention:** every such value lives in `src/content/` as a placeholder
+exported from a single `pending` object, with a value that is obviously
+unfinished in Romanian (e.g. `"[completează adresa]"`). Never invented,
+never a plausible-looking fake — a fake address or CUI could be mistaken for
+real and published.
+
+`HANDOFF.md` lists every slot with its file path, so whoever fills them has a
+checklist rather than a search.
+
+### 9.3 Still nice to have, non-blocking
 
 | Item | Blocking | Note |
 |---|---|---|
-| **Clean logo file** | Header, footer, favicon | Supplied asset is a **photograph of printed paper** — cream background, soft focus, no transparency. Unusable in a header. Need SVG or transparent PNG. A traced vector can serve as a stopgap |
 | Brand style guide | Final colours, fonts | Token swap only, no restructuring |
 | Final images | Hero, about | Placeholder swap only |
-| **Email address** | Contact section | Site currently has none |
-| **Physical address** | Contact section | Site currently has none. A contact section with only two phone numbers will look sparse regardless of design |
-| Opening hours | Contact section | Optional but helps fill the section |
-| Privacy policy text | `/politica-de-confidentialitate` | Legally required, does not currently exist |
-| Terms text | `/termeni` | Legally required, does not currently exist |
-| Company legal details | Footer | CUI / registration number, standard for a Romanian business site |
+| Opening hours | Contact section | Optional; helps fill a sparse section |
 
 ### Other fixes carried into the redesign
 
@@ -356,6 +402,10 @@ These block completeness, not the build. Each is a known gap, not an oversight.
 - [ ] `"use client"` confined to `motion/` and `forms/`
 - [ ] Both forms: validation, error, loading, and success states all reachable
 - [ ] All Romanian diacritics use comma-below forms
+- [ ] Logo renders cleanly at header size with no visible background edge or
+      halo; favicon legible at 16px
+- [ ] Every unfilled content slot reads as obviously unfinished Romanian — no
+      invented address, email or CUI anywhere in the project
 - [ ] `npm install && npm run dev` works from a clean unzip with no extra steps
 - [ ] `HANDOFF.md` documents the submit-form contract, token swap, and image
       replacement procedure
