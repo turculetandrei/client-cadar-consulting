@@ -13,7 +13,7 @@
 Every task's requirements implicitly include this section.
 
 - **JavaScript only.** No TypeScript, no `.ts`/`.tsx` files.
-- **Zero literal colour values in `src/components/` and `src/app/page.jsx`.** Never `#1B3A5F`, never `bg-[#...]`, never `bg-navy-800`. Only semantic token classes: `bg-brand`, `text-muted`, `border-line`. Enforced by a test in Task 3.
+- **Zero literal colour values anywhere in `src/components/` or `src/app/`** (all `.js`/`.jsx` files, recursively — including `layout.jsx` and every route). Never `#1B3A5F`, never `bg-[#...]`, never `bg-navy-800`, never `from-red-500`/`ring-blue-400`, never `rgb()`/`hsl()`/`oklch()`, and **never `bg-white`/`text-black`** — `--color-surface` is white today but may not stay white, so use `bg-surface`. Only semantic token classes: `bg-brand`, `text-muted`, `border-line`. Enforced by `tests/tokens.test.js`, which is the source of truth for the exact patterns.
 - **`"use client"` may appear only in `src/components/motion/` and `src/components/forms/`.** Enforced by a test in Task 7.
 - **Romanian diacritics must be comma-below forms:** `ș` (U+0219), `ț` (U+021B), `Ș` (U+0218), `Ț` (U+021A). The cedilla lookalikes `ş ţ Ş Ţ` (U+015F, U+0163, U+015E, U+0162) are forbidden. Enforced by a test in Task 6.
 - **Fonts must load `latin-ext`**, or Romanian diacritics render from a fallback font.
