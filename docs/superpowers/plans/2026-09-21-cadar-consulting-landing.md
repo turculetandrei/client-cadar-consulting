@@ -19,6 +19,10 @@ Every task's requirements implicitly include this section.
 - **Fonts must load `latin-ext`**, or Romanian diacritics render from a fallback font.
 - **Structural layout changes at `md:` (768) and `lg:` (1024) only.** `sm:` is for minor tweaks.
 - **Motion budget: one `Reveal` per section, not per element.** `Stagger` only for grids and lists. Duration 0.4–0.6s, travel ≤ 24px, `once: true`.
+  - **One documented exception:** the Services section uses one `Reveal` per
+    phase (four total), because each phase is a distinct content block and this
+    is the structural rhythm of the page's longest section. No per-item
+    animation anywhere. Any other multi-`Reveal` section is a defect.
 - **No route transitions.** No `AnimatePresence` around page content, no `template.jsx`.
 - **No invented content.** No fake address, email, CUI, phone, testimonial or project. Unfilled slots use obviously-unfinished Romanian placeholders.
 - **No external placeholder image services.** All images are local files.
@@ -619,21 +623,22 @@ describe("Accordion", () => {
   ];
 
   it("starts fully collapsed", () => {
-    render(<Accordion items={items} />);
-    expect(screen.getByRole("button", { name: "Primul" })).toHaveAttribute("aria-expanded", "false");
+    const { container } = render(<Accordion items={items} />);
+    expect(container.querySelectorAll("details[open]")).toHaveLength(0);
   });
 
-  it("expands on click and keeps only one open", async () => {
+  it("expands on click", async () => {
     const user = userEvent.setup();
-    render(<Accordion items={items} />);
-    await user.click(screen.getByRole("button", { name: "Primul" }));
-    expect(screen.getByRole("button", { name: "Primul" })).toHaveAttribute("aria-expanded", "true");
-    await user.click(screen.getByRole("button", { name: "Al doilea" }));
-    expect(screen.getByRole("button", { name: "Primul" })).toHaveAttribute("aria-expanded", "false");
-    expect(screen.getByRole("button", { name: "Al doilea" })).toHaveAttribute("aria-expanded", "true");
+    const { container } = render(<Accordion items={items} />);
+    await user.click(screen.getByText("Primul"));
+    expect(container.querySelector("details").open).toBe(true);
   });
 });
 ```
+
+The "only one open at a time" behaviour comes from the native `name` attribute
+on `<details>`, which jsdom does not implement. It is verified in the Playwright
+suite (Task 15) instead of here.
 
 - [ ] **Step 2: Run it to make sure it fails**
 
@@ -724,10 +729,7 @@ export default function Accordion({ items, className = "" }) {
     <div className={`border-line divide-line divide-y border-y ${className}`}>
       {items.map((item) => (
         <details key={item.id} name="accordion" className="group">
-          <summary
-            className="text-ink hover:text-brand flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-medium transition-colors"
-            aria-expanded="false"
-          >
+          <summary className="text-ink hover:text-brand flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-medium transition-colors">
             <span>{item.title}</span>
             <span
               aria-hidden="true"
@@ -746,45 +748,22 @@ export default function Accordion({ items, className = "" }) {
 
 The `name="accordion"` attribute is what makes only one open at a time, natively.
 
-- [ ] **Step 8: Make `aria-expanded` truthful**
+**Do not add `aria-expanded`.** `<summary>` already carries an implicit
+disclosure role that the browser keeps in sync with the `open` state. A
+hardcoded `aria-expanded="false"` would lie to screen readers the moment the
+item opens.
 
-A static `aria-expanded="false"` lies once the item opens. `<summary>` has an implicit disclosure role, so the attribute is redundant and harmful. Remove it:
-
-```jsx
-          <summary
-            className="text-ink hover:text-brand flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-medium transition-colors"
-          >
-```
-
-Then update the Accordion tests to assert on the native `open` property instead:
-
-```jsx
-  it("starts fully collapsed", () => {
-    const { container } = render(<Accordion items={items} />);
-    expect(container.querySelectorAll("details[open]")).toHaveLength(0);
-  });
-
-  it("expands on click", async () => {
-    const user = userEvent.setup();
-    const { container } = render(<Accordion items={items} />);
-    await user.click(screen.getByText("Primul"));
-    expect(container.querySelector("details").open).toBe(true);
-  });
-```
-
-Drop the "keeps only one open" assertion — `name` grouping is a browser behaviour that jsdom does not implement. It is covered by the Playwright suite in Task 15 instead.
-
-- [ ] **Step 9: Run the tests to verify they pass**
+- [ ] **Step 8: Run the tests to verify they pass**
 
 Run: `npx vitest run tests/ui.test.jsx`
 Expected: PASS.
 
-- [ ] **Step 10: Run the full suite**
+- [ ] **Step 9: Run the full suite**
 
 Run: `npm test`
 Expected: PASS, all files.
 
-- [ ] **Step 11: Commit**
+- [ ] **Step 10: Commit**
 
 ```bash
 git add -A
