@@ -435,12 +435,46 @@ Replace the file entirely.
 }
 ```
 
-- [ ] **Step 4: Run the tests to verify they pass**
+- [ ] **Step 4: Replace the scaffold's boilerplate page**
+
+The literal-colour test scans `src/app/page.jsx`, and `create-next-app` leaves
+that file full of stock palette classes. Without this step the guard sits red
+until Task 12, which would make every later task unable to distinguish a real
+violation from this one.
+
+Replace `src/app/page.jsx` entirely — Task 12 rewrites it anyway:
+
+```jsx
+// Placeholder. Task 12 replaces this with the real landing page sections.
+export default function HomePage() {
+  return (
+    <div className="px-5 py-24">
+      <h1>Cadar Consulting</h1>
+    </div>
+  );
+}
+```
+
+No colour classes at all. The `@layer base` rules in `globals.css` already
+style `h1`, so it renders legibly without utilities.
+
+Then delete the scaffold's unused decorative assets, which nothing references
+once the boilerplate page is gone and which should not ship in the handoff zip:
+
+```bash
+git rm public/file.svg public/globe.svg public/next.svg public/vercel.svg public/window.svg
+```
+
+Do not delete `public/logo/` — those are the real derived assets from Task 2.
+
+- [ ] **Step 5: Run the tests to verify they pass**
 
 Run: `npx vitest run tests/tokens.test.js`
-Expected: PASS, 2 tests. (The second passes vacuously — `src/components` does not exist yet. It becomes a real guard from Task 4 onward.)
+Expected: PASS, 2 tests. The second test is near-vacuous at this point
+(`src/components` does not exist yet) but it is genuinely guarding
+`src/app/page.jsx`, and it becomes a full guard from Task 4 onward.
 
-- [ ] **Step 5: Commit**
+- [ ] **Step 6: Commit**
 
 ```bash
 git add -A
