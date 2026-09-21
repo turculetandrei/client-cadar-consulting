@@ -159,7 +159,10 @@ Merge into the existing `"scripts"` block:
 - [ ] **Step 9: Verify the test runner starts**
 
 Run: `npm test`
-Expected: exits cleanly reporting `No test files found`.
+Expected: Vitest starts, loads `vitest.config.mjs`, and reports `No test files
+found`. Note it exits with code 1 — Vitest v5 fails a run that matched no
+tests. That is correct behaviour and needs no flag; from Task 3 onward test
+files exist and the run exits 0.
 
 - [ ] **Step 10: Commit**
 
