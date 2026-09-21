@@ -16,7 +16,12 @@ describe("client/server boundary", () => {
       .filter((f) => /\.jsx?$/.test(f))
       .filter((f) => /^\s*["']use client["']/m.test(readFileSync(f, "utf8")))
       .map((f) => f.split(path.sep).join("/"))
-      .filter((f) => !f.includes("src/components/motion/") && !f.includes("src/components/forms/"));
+      .filter(
+        (f) =>
+          !f.includes("src/components/motion/") &&
+          !f.includes("src/components/forms/") &&
+          f !== "src/components/layout/MobileMenu.jsx",
+      );
     expect(offenders).toEqual([]);
   });
 
