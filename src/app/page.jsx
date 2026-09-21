@@ -1,8 +1,11 @@
-// Placeholder. Task 12 replaces this with the real landing page sections.
+import Hero from "@/components/sections/Hero";
+import FreeConsultation from "@/components/sections/FreeConsultation";
+
 export default function HomePage() {
   return (
-    <div className="px-5 py-24">
-      <h1>Cadar Consulting</h1>
-    </div>
+    <>
+      <Hero />
+      <FreeConsultation />
+    </>
   );
 }
