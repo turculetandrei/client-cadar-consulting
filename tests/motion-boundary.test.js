@@ -20,7 +20,8 @@ describe("client/server boundary", () => {
         (f) =>
           !f.includes("src/components/motion/") &&
           !f.includes("src/components/forms/") &&
-          f !== "src/components/layout/MobileMenu.jsx",
+          f !== "src/components/layout/MobileMenu.jsx" &&
+          f !== "src/components/layout/NavLinks.jsx",
       );
     expect(offenders).toEqual([]);
   });

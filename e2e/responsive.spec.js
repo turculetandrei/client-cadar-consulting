@@ -47,6 +47,25 @@ test("anchor targets are not hidden under the sticky header", async ({ page }) =
   expect(headingTop).toBeGreaterThanOrEqual(headerBottom - 1);
 });
 
+test("nav links get a scroll-spy active state", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+
+  const desktopNav = page.locator("header nav").first();
+
+  // Still up in the Hero — nothing above the fold has an id, so no link
+  // should be marked as the current location.
+  await expect(desktopNav.locator("a[aria-current='location']")).toHaveCount(0);
+
+  await page.locator("#servicii").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+
+  const active = desktopNav.locator("a[aria-current='location']");
+  await expect(active).toHaveCount(1);
+  await expect(active).toHaveText("Servicii");
+});
+
 test("only one optional-services accordion item opens at a time", async ({ page }) => {
   await page.goto("/");
   const summaries = page.locator("#servicii details summary");

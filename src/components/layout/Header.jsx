@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Container from "./Container";
 import MobileMenu from "./MobileMenu";
+import NavLinks from "./NavLinks";
 import Button from "@/components/ui/Button";
 import nav from "@/content/nav";
 import site from "@/content/site";
@@ -25,17 +26,7 @@ export default function Header() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex">
-          {nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-ink hover:text-brand text-sm font-medium transition-colors"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+        <NavLinks />
 
         <div className="flex items-center gap-2">
           <Button as="a" href="#contact" className="hidden lg:inline-flex">
