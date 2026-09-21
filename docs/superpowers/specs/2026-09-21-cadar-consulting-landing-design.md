@@ -53,7 +53,7 @@ A single landing page with these sections, in order:
 2. **Prima Consultanță Gratuită** — free-initial-consultation offer + lead form
 3. **Despre** — short about block + three value propositions
 4. **Cum lucrăm** — four-step high-level process band
-5. **Servicii** — 22 standard services in four phases + 13 optional services
+5. **Servicii** — 22 standard services in four phases + 14 optional services
 6. **Contact** — phone numbers, call-back form, contact details
 
 Plus two standalone routes:
@@ -280,7 +280,7 @@ headings drawn from the client's own vocabulary.
 | **3. Implementare** | Planificare financiară și de timp → Corespondență cu constructor, diriginte, ș.a. | 8 |
 | **4. Finalizare și predare** | Cerere de plată, Arhivare și predare proiect | 2 |
 
-The 13 **optional** services sit below in a visually quieter accordion, so they
+The 14 **optional** services sit below in a visually quieter accordion, so they
 are available without competing for attention.
 
 **Reversibility:** `content/servicii.js` also retains the original flat
