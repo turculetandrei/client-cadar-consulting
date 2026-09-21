@@ -36,3 +36,17 @@ describe("client/server boundary", () => {
     expect(walk("src/app").filter((f) => /template\.jsx?$/.test(f))).toEqual([]);
   });
 });
+
+// A client component's static properties do not survive the RSC boundary: a
+// server component importing Stagger gets a client-reference proxy with no
+// `.Item`, so `<Stagger.Item>` prerenders as "Element type is invalid".
+// Use the named `StaggerItem` export instead. This cost a full page outage
+// during Task 12 and is easy to reintroduce from memory.
+describe("client component statics", () => {
+  it("never reaches for a static property on a client component", () => {
+    const offenders = walk("src")
+      .filter((f) => /\.jsx?$/.test(f))
+      .filter((f) => /\bStagger\.Item\b/.test(readFileSync(f, "utf8")));
+    expect(offenders).toEqual([]);
+  });
+});

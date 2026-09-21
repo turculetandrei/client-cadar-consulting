@@ -3,7 +3,7 @@ import Heading from "@/components/ui/Heading";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Card from "@/components/ui/Card";
 import Reveal from "@/components/motion/Reveal";
-import Stagger from "@/components/motion/Stagger";
+import Stagger, { StaggerItem } from "@/components/motion/Stagger";
 import despre from "@/content/despre";
 
 export default function About() {
@@ -17,12 +17,12 @@ export default function About() {
 
       <Stagger className="mt-12 grid gap-6 md:grid-cols-3">
         {despre.values.map((value) => (
-          <Stagger.Item key={value.id}>
+          <StaggerItem key={value.id}>
             <Card className="h-full">
               <Heading level={3}>{value.title}</Heading>
               <p className="text-muted mt-3 text-sm leading-relaxed">{value.body}</p>
             </Card>
-          </Stagger.Item>
+          </StaggerItem>
         ))}
       </Stagger>
     </Section>

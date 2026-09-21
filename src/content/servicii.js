@@ -100,9 +100,18 @@ const servicii = {
   eyebrow: "Servicii",
   title: "Servicii incluse standard în contractul de consultanță",
   optionalTitle: "Servicii opționale care pot fi prestate",
+  // {count} is replaced with servicii.optional.length at render time.
+  optionalToggle: "Vezi toate serviciile opționale ({count})",
   phases,
   optional,
   standardOriginalOrder,
+};
+
+// The "Cum lucrăm" band shows these same four phases at a high level.
+// Kept here rather than in the component so final copy stays a content edit.
+export const proces = {
+  eyebrow: "Cum lucrăm",
+  title: "De la prima analiză până la predarea proiectului",
 };
 
 export default servicii;

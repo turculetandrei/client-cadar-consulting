@@ -30,7 +30,16 @@ export default function Stagger({ className = "", children }) {
   );
 }
 
-function Item({ className = "", children }) {
+// Exported BY NAME, deliberately not hung off the Stagger function as a
+// static property.
+//
+// This file is a client component. When a SERVER component imports it, React
+// hands back a client-reference proxy carrying none of the function's static
+// properties, so the sub-component would arrive as `undefined` and the page
+// would fail to prerender with "Element type is invalid". The static-property
+// pattern works in plain React; it does not survive the RSC boundary.
+// Enforced by tests/motion-boundary.test.js.
+export function StaggerItem({ className = "", children }) {
   const reduced = useReducedMotion();
   if (reduced) return <div className={className}>{children}</div>;
   return (
@@ -39,5 +48,3 @@ function Item({ className = "", children }) {
     </motion.div>
   );
 }
-
-Stagger.Item = Item;
