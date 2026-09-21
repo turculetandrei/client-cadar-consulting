@@ -17,6 +17,13 @@
  *                 consent: true      // always true; submit is blocked otherwise
  *               }
  *
+ *  From "consultation", email/mesaj keys are ALWAYS PRESENT ("" when blank);
+ *  from "callback" they are ABSENT entirely. Either way, check truthiness
+ *  (if (payload.email)), never presence ('email' in payload).
+ *
+ *  RISK IF UNREPLACED: every submission silently "succeeds" with no data
+ *  sent anywhere — see the runtime console.warn below.
+ *
  *  MUST RETURN a Promise resolving to either:
  *    { ok: true }
  *    { ok: false, error: "<message shown to the user, in Romanian>" }
@@ -43,6 +50,11 @@
 
 export async function submitForm(formName, payload) {
   // STUB — no network request is made. Replace this entire body.
+  console.warn(
+    "[submit-form] STUB IS STILL IN PLACE — this form submitted nothing. " +
+      "Replace the body of src/lib/submit-form.js with a real request.",
+  );
+
   if (process.env.NODE_ENV !== "production") {
     console.info("[submit-form STUB]", formName, payload);
   }

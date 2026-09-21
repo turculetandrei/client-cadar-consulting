@@ -34,9 +34,28 @@ describe("validateConsultation", () => {
     expect(validateConsultation({ ...valid, telefon: "0771" })).toHaveProperty("telefon");
   });
 
+  // The 9-digit floor is deliberately permissive (real Romanian mobiles are
+  // 10 digits, 07XXXXXXXX) — do not tighten it without a product decision.
+  it("rejects a phone number with exactly 8 digits", () => {
+    expect(validateConsultation({ ...valid, telefon: "07711930" })).toHaveProperty("telefon");
+  });
+
+  it("accepts a phone number with exactly 9 digits", () => {
+    expect(validateConsultation({ ...valid, telefon: "077119300" })).not.toHaveProperty("telefon");
+  });
+
   it("returns Romanian error messages", () => {
     const errors = validateConsultation({ ...valid, nume: "" });
     expect(errors.nume).toMatch(/[ăâîșț]/i);
+  });
+
+  it("accepts an empty string email as blank (optional, not required)", () => {
+    expect(validateConsultation({ ...valid, email: "" })).toEqual({});
+  });
+
+  it("accepts a payload with the email key omitted entirely", () => {
+    const { email, ...withoutEmail } = valid;
+    expect(validateConsultation(withoutEmail)).toEqual({});
   });
 });
 
@@ -47,5 +66,15 @@ describe("validateCallback", () => {
 
   it("still requires consent", () => {
     expect(validateCallback({ nume: "Ion", telefon: "0771193001", consent: false })).toHaveProperty("consent");
+  });
+
+  // Same deliberately permissive 9-digit floor as validateConsultation
+  // (real Romanian mobiles are 10 digits, 07XXXXXXXX).
+  it("rejects a phone number with exactly 8 digits", () => {
+    expect(validateCallback({ nume: "Ion", telefon: "07711930", consent: true })).toHaveProperty("telefon");
+  });
+
+  it("accepts a phone number with exactly 9 digits", () => {
+    expect(validateCallback({ nume: "Ion", telefon: "077119300", consent: true })).not.toHaveProperty("telefon");
   });
 });
