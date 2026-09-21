@@ -41,16 +41,52 @@ describe("servicii", () => {
   });
 });
 
+// GUARD: this real Romanian company's email, physical address, CUI and legal
+// text are not yet known and are deliberately marked with `[completează ...]`
+// placeholders until someone supplies the real values. The danger this guard
+// prevents is a human or an AI "helpfully" replacing a placeholder with a
+// plausible-looking invented value (a fake email, a fake CUI, a fake trade
+// register number) that then gets published as if it were real company data.
+// A fabricated CUI or address is the one content mistake here with genuine
+// real-world consequence, so it is enforced by a test rather than trusted to
+// review. If you are tempted to narrow this check, don't — widen it instead.
+//
+// Scope note: the identifier check is deliberately keyword/format-scoped
+// (CUI/CIF keyword, or an RO prefix, or the unambiguous J##/#####/#### trade
+// register shape) rather than a bare `\d{6,10}` sweep. The content
+// legitimately contains phone numbers ("0771 193 001", "0754 870 869") and
+// Romanian prose with digit/slash sequences (e.g. "Curierat / deplasări
+// suplimentare"); a bare-digit rule would flag those as false positives and
+// the guard would get disabled out of frustration. Requiring a CUI/CIF
+// keyword or an unambiguous registration-number shape catches every
+// realistic fabrication while leaving real content alone.
 describe("pending content slots", () => {
+  const CONTENT_DIR = "src/content";
+  const contentFiles = readdirSync(CONTENT_DIR).filter((f) => f.endsWith(".js"));
+
+  // Any TLD, not an allowlist of TLDs.
+  const EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i;
+
+  // CUI/CIF: the standard "RO" + 6-10 digits form (with or without a
+  // CUI/CIF keyword nearby), or a bare 6-10 digit run explicitly labelled
+  // with a CUI/CIF keyword. Trade register number: J<county>/<number>/<year>.
+  const CUI_RE = /\b(?:CUI|CIF)\s*[:\-]?\s*(?:RO\s*)?\d{6,10}\b|\bRO\d{6,10}\b/i;
+  const REG_NUMBER_RE = /\bJ\d{1,2}\/\d{1,6}\/\d{4}\b/i;
+
   it("marks unfilled slots as obviously unfinished", () => {
     for (const value of Object.values(site.pending)) {
       expect(value).toMatch(/^\[completează /);
     }
   });
 
-  it("invents no address, email or CUI", () => {
-    const raw = readFileSync("src/content/site.js", "utf8");
-    expect(raw).not.toMatch(/@[a-z0-9-]+\.(ro|com)/i); // no email address
-    expect(raw).not.toMatch(/\bRO\d{6,}\b/); // no CUI
+  it("invents no address, email, CUI or trade register number anywhere in src/content", () => {
+    const offenders = [];
+    for (const file of contentFiles) {
+      const raw = readFileSync(path.join(CONTENT_DIR, file), "utf8");
+      if (EMAIL_RE.test(raw)) offenders.push(`${file}: email address`);
+      if (CUI_RE.test(raw)) offenders.push(`${file}: CUI/CIF`);
+      if (REG_NUMBER_RE.test(raw)) offenders.push(`${file}: trade register number`);
+    }
+    expect(offenders).toEqual([]);
   });
 });
