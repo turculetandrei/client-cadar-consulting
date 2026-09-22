@@ -1,23 +1,50 @@
+// The client's brief frames their work as five stages. Phases 02–05 hold the
+// 22 contract services from the live site verbatim; phase 01 uses the wording
+// from the existing "Prima Consultanță Gratuită" block, which is real copy
+// rather than newly written.
+//
+// Phase 04 deliberately carries 10 of the 22 — the client's own framing folds
+// procurement into implementation. Their model, kept as they set it out.
 const phases = [
   {
-    id: "elaborare",
+    id: "consultanta",
     step: "01",
-    title: "Elaborare proiect",
-    summary: "Analizăm eligibilitatea, construim dosarul și îl depunem.",
+    title: "Consultanță și identificare",
+    summary: "Stabilim dacă firma și investiția sunt eligibile, înainte de orice cost.",
+    items: [
+      "Identificarea nevoilor companiei",
+      "Verificarea eligibilității firmei și a investiției",
+    ],
+  },
+  {
+    id: "elaborare",
+    step: "02",
+    title: "Elaborarea proiectului",
+    summary: "Construim dosarul, planul de afaceri și răspundem la clarificări.",
     items: [
       "Consiliere elaborare proiect",
       "Asistență la achiziția altor servicii necesare pentru elaborarea proiectului",
       "Întocmire dosar cerere de finanțare și plan de afaceri",
       "Răspuns la solicitările de clarificări",
       "Întocmirea unei contestații",
-      "Transmitere documente pentru contractare",
     ],
   },
   {
-    id: "achizitii",
-    step: "02",
-    title: "Achiziții",
-    summary: "Alegem procedura, pregătim documentația și derulăm achiziția.",
+    id: "contractare",
+    step: "03",
+    title: "Depunere și contractare",
+    summary: "Depunem documentele și ducem proiectul până la semnarea contractului.",
+    items: [
+      "Transmitere documente pentru contractare",
+      "Modificări la contractul de finanțare",
+      "Finanțare bancară - corespondență proiect",
+    ],
+  },
+  {
+    id: "implementare",
+    step: "04",
+    title: "Implementare",
+    summary: "Derulăm achizițiile și coordonăm execuția, de la procedură la publicitate.",
     items: [
       "Alegerea procedurii de achiziție",
       "Pregătirea documentației pentru lansarea achiziției",
@@ -25,35 +52,29 @@ const phases = [
       "Contract de achiziție",
       "Dosar de achiziție",
       "Modificările contractului de achiziție",
-    ],
-  },
-  {
-    id: "implementare",
-    step: "03",
-    title: "Implementare",
-    summary: "Monitorizăm, raportăm și ținem corespondența pe tot parcursul.",
-    items: [
       "Planificare financiară și de timp",
       "Consiliere implementare",
       "Informare și publicitate proiect",
       "Proiect tehnic - corespondență proiect",
-      "Finanțare bancară - corespondență proiect",
-      "Modificări la contractul de finanțare",
-      "Monitorizare proiect și raportări în perioada de implementare",
-      "Corespondență cu constructor, diriginte, ș.a.",
     ],
   },
   {
-    id: "finalizare",
-    step: "04",
-    title: "Finalizare și predare",
-    summary: "Depunem cererea de plată și predăm proiectul arhivat.",
-    items: ["Cerere de plată", "Arhivare și predare proiect"],
+    id: "monitorizare",
+    step: "05",
+    title: "Monitorizare",
+    summary: "Raportăm, depunem cererea de plată și predăm proiectul arhivat.",
+    items: [
+      "Monitorizare proiect și raportări în perioada de implementare",
+      "Corespondență cu constructor, diriginte, ș.a.",
+      "Cerere de plată",
+      "Arhivare și predare proiect",
+    ],
   },
 ];
 
-// Original flat order as published on the previous site. Kept so the phased
-// presentation can be reverted without re-transcribing the copy. See spec §7.
+// The 22 contract services exactly as the previous site listed them, in its
+// original order. Kept so the regrouping above can be proven to be a reorder
+// rather than a rewrite — and so it can be reverted without re-transcribing.
 const standardOriginalOrder = [
   "Consiliere elaborare proiect",
   "Asistență la achiziția altor servicii necesare pentru elaborarea proiectului",
@@ -100,18 +121,15 @@ const servicii = {
   eyebrow: "Servicii",
   title: "Servicii incluse standard în contractul de consultanță",
   optionalTitle: "Servicii opționale care pot fi prestate",
-  // {count} is replaced with servicii.optional.length at render time.
-  optionalToggle: "Vezi toate serviciile opționale ({count})",
   phases,
   optional,
   standardOriginalOrder,
 };
 
-// The "Cum lucrăm" band shows these same four phases at a high level.
-// Kept here rather than in the component so final copy stays a content edit.
+export default servicii;
+
+// The "Cum lucrăm" band shows these same phases at a high level.
 export const proces = {
   eyebrow: "Cum lucrăm",
   title: "De la prima analiză până la predarea proiectului",
 };
-
-export default servicii;

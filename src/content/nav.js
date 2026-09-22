@@ -1,7 +1,7 @@
 const nav = [
-  { href: "#despre", label: "Despre" },
-  { href: "#cum-lucram", label: "Cum lucrăm" },
+  { href: "#despre", label: "Despre noi" },
   { href: "#servicii", label: "Servicii" },
+  { href: "#proiecte", label: "Proiecte" },
   { href: "#contact", label: "Contact" },
 ];
 

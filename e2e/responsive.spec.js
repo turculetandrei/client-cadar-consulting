@@ -108,25 +108,20 @@ test("nav links get a scroll-spy active state", async ({ page }) => {
   await expect(active).toHaveText("Servicii");
 });
 
-// This previously asserted "only one accordion item opens at a time", guarded
-// by `if (count > 1)`. Services renders exactly ONE accordion entry, so that
-// branch never ran and the test passed having asserted nothing.
-//
-// The single-open behaviour comes from the native `name` attribute on
-// <details> and is genuinely untested — but it is also UNUSED, because the
-// page only ever renders one entry. Rather than pretend otherwise, this now
-// tests what the page actually does: the accordion starts closed, opens on
-// click, and reveals every optional service.
-test("optional-services accordion opens and reveals all 14 items", async ({ page }) => {
+// The optional services were behind an accordion; the client asked for them
+// shown outright, since hiding the most substantive content on the page
+// behind a click buries it. This asserts the new requirement directly: all
+// 14 present and readable with NO interaction at all.
+test("all 14 optional services are visible without interaction", async ({ page }) => {
   await page.goto("/");
 
-  const details = page.locator("#servicii details");
-  await expect(details).toHaveCount(1);
-  await expect(page.locator("#servicii details[open]")).toHaveCount(0);
+  // No disclosure widget may reappear in this section.
+  await expect(page.locator("#servicii details")).toHaveCount(0);
 
-  await details.locator("summary").click();
+  const optional = page.locator("#servicii li").filter({ hasText: "avize" }).first();
+  await expect(optional).toBeVisible();
 
-  await expect(page.locator("#servicii details[open]")).toHaveCount(1);
-  await expect(details.locator("li")).toHaveCount(14);
-  await expect(details.locator("li").first()).toBeVisible();
+  // 24 across the five phase cards (2 pre-contract consultation + the 22
+  // contract services) plus the 14 optional = 38.
+  await expect(page.locator("#servicii li")).toHaveCount(38);
 });

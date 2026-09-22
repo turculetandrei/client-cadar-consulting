@@ -23,6 +23,8 @@
   --text-h1: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
   --text-h2: clamp(1.6rem, 1.25rem + 1.6vw, 2.5rem);
   --text-h3: clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem);
+  /* Annotation scale, for mono callouts and status tags. */
+  --text-2xs: 0.625rem;
 }
 
 @layer base {

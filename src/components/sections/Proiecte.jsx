@@ -1,0 +1,64 @@
+import Section from "@/components/layout/Section";
+import Heading from "@/components/ui/Heading";
+import Eyebrow from "@/components/ui/Eyebrow";
+import Button from "@/components/ui/Button";
+import PendingTag from "@/components/ui/PendingTag";
+import TechnicalField from "@/components/ui/TechnicalField";
+import Reveal from "@/components/motion/Reveal";
+import Stagger, { StaggerItem } from "@/components/motion/Stagger";
+import { proiecte } from "@/content/homepage";
+
+export default function Proiecte() {
+  return (
+    <Section id="proiecte">
+      <Reveal className="max-w-3xl">
+        <Eyebrow>{proiecte.eyebrow}</Eyebrow>
+        <Heading level={2}>{proiecte.title}</Heading>
+        <p className="text-muted mt-4 text-base leading-relaxed">{proiecte.body}</p>
+      </Reveal>
+
+      <Stagger className="mt-12 grid gap-8 md:grid-cols-3">
+        {proiecte.items.map((project) => (
+          <StaggerItem key={project.id}>
+            <article data-pending={project.pending ? "true" : undefined} className="border-line group flex h-full flex-col border">
+              {/* Image region. Holds the technical field until the client
+                  supplies a photograph; 4:3, so nothing shifts when it does. */}
+              <div className="bg-brand-dark relative aspect-[4/3] overflow-hidden">
+                <TechnicalField />
+              </div>
+
+              <div className="flex flex-1 flex-col p-6">
+                <div className="flex items-center gap-3">
+                  <span className="text-accent font-mono text-xs tracking-[0.2em]">
+                    {project.year}
+                  </span>
+                  {project.pending && <PendingTag />}
+                </div>
+
+                <h3 className="text-h3 text-brand mt-3 font-medium">{project.title}</h3>
+                <p className="text-muted mt-3 flex-1 text-sm leading-relaxed">{project.summary}</p>
+
+                <dl className="border-line text-muted font-mono mt-5 grid grid-cols-2 gap-2 border-t pt-4 text-xs">
+                  <div>
+                    <dt className="sr-only">Domeniu</dt>
+                    <dd>{project.domain}</dd>
+                  </div>
+                  <div>
+                    <dt className="sr-only">Valoare</dt>
+                    <dd className="text-right">{project.value}</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+          </StaggerItem>
+        ))}
+      </Stagger>
+
+      <Reveal className="mt-12">
+        <Button as="a" href="#contact" variant="secondary">
+          {proiecte.cta}
+        </Button>
+      </Reveal>
+    </Section>
+  );
+}

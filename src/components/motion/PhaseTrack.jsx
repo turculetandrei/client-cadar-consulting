@@ -4,17 +4,26 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 
 /**
- * The four-phase elevation — the page's signature piece.
+ * The phase elevation — the page's signature piece.
  *
  * Drawn as a technical elevation rather than a generic step list, because the
  * client's own services are construction-adjacent (cartea construcției,
  * proiect tehnic, avize) — their clients are building things with EU money.
  *
- * A gold rule draws itself through four stations as the section scrolls.
+ * A gold rule draws itself through the stations as the section scrolls.
  * Horizontal on desktop, vertical on mobile.
  *
  * Reduced motion: the rule renders complete and static. No draw, no springs.
  */
+// Tailwind only emits classes it can see as literals, so the column count
+// is a lookup rather than an interpolation.
+const COLS = {
+  3: "lg:grid-cols-3",
+  4: "lg:grid-cols-4",
+  5: "lg:grid-cols-5",
+  6: "lg:grid-cols-6",
+};
+
 export default function PhaseTrack({ phases }) {
   const ref = useRef(null);
   const reduced = useReducedMotion();
@@ -58,7 +67,13 @@ export default function PhaseTrack({ phases }) {
       />
 
       {/* ── stations ───────────────────────────────────────────────── */}
-      <ol className="relative grid gap-12 lg:grid-cols-4 lg:gap-8">
+      {/* Column count follows the data, so adding or removing a phase cannot
+          silently wrap a station onto a second row and orphan it from the
+          rule — which is exactly what happened at four columns with five
+          phases. */}
+      {/* Literal class names, because Tailwind cannot see an interpolated one
+          and would not emit it. */}
+      <ol className={`relative grid gap-12 lg:gap-6 ${COLS[phases.length] ?? "lg:grid-cols-4"}`}>
         {phases.map((phase, i) => (
           <Station
             key={phase.id}
@@ -96,7 +111,11 @@ function Station({ phase, index, total, progress, reduced }) {
           {phase.step}
         </span>
 
-        <h3 className="text-h3 text-brand mt-2 font-medium">{phase.title}</h3>
+        {/* Fixed two-line block so summaries align across stations regardless
+            of how each title wraps. */}
+        <h3 className="text-h3 text-brand mt-2 font-medium text-balance lg:min-h-16">
+          {phase.title}
+        </h3>
 
         <p className="text-muted mt-2 text-sm leading-relaxed">{phase.summary}</p>
 

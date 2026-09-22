@@ -16,28 +16,42 @@ describe("Romanian diacritics", () => {
 });
 
 describe("servicii", () => {
-  it("has four phases", () => {
-    expect(servicii.phases).toHaveLength(4);
-  });
-
-  it("contains all 22 standard services across the phases", () => {
-    const total = servicii.phases.reduce((n, p) => n + p.items.length, 0);
-    expect(total).toBe(22);
+  it("has five phases, matching the client's own framing", () => {
+    expect(servicii.phases).toHaveLength(5);
   });
 
   it("has 14 optional services", () => {
     expect(servicii.optional).toHaveLength(14);
   });
 
-  it("preserves the original flat order for reversibility", () => {
+  // The load-bearing one. Phase 01 is the free consultation, which precedes
+  // the contract; phases 02–05 must between them contain every one of the 22
+  // services the previous site listed, unchanged. This is what proves the
+  // regrouping is a reorder and not a rewrite — the promise made to the client.
+  it("keeps all 22 contract services intact across phases 02–05", () => {
     expect(servicii.standardOriginalOrder).toHaveLength(22);
-    const phased = servicii.phases.flatMap((p) => p.items);
-    expect([...phased].sort()).toEqual([...servicii.standardOriginalOrder].sort());
+
+    const contract = servicii.phases.slice(1).flatMap((p) => p.items);
+    expect(contract).toHaveLength(22);
+    expect([...contract].sort()).toEqual([...servicii.standardOriginalOrder].sort());
   });
 
-  it("gives every phase a stable id", () => {
+  it("puts the pre-contract consultation in phase 01", () => {
+    expect(servicii.phases[0].items.length).toBeGreaterThan(0);
+    // Nothing from the paid contract list may leak into the free stage.
+    for (const item of servicii.phases[0].items) {
+      expect(servicii.standardOriginalOrder).not.toContain(item);
+    }
+  });
+
+  it("gives every phase a stable id and a step label", () => {
     const ids = servicii.phases.map((p) => p.id);
-    expect(new Set(ids).size).toBe(4);
+    expect(new Set(ids).size).toBe(servicii.phases.length);
+    for (const phase of servicii.phases) {
+      expect(phase.step).toMatch(/^0[1-9]$/);
+      expect(phase.title).toBeTruthy();
+      expect(phase.summary).toBeTruthy();
+    }
   });
 });
 

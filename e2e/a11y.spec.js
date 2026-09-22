@@ -93,7 +93,15 @@ test("no unfilled placeholder leaks into a heading or title", async ({ page }) =
   // (Playwright's strict mode) — so we check every matched heading's text
   // individually instead of narrowing the selector.
   await page.goto("/");
-  const headingTexts = await page.locator("h1, h2, h3").allTextContents();
+  // Blocks the client has not filled yet are marked `data-pending` and carry
+  // a visible "exemplu" tag, so a placeholder heading there is intentional.
+  // Everywhere else it would be a leak, which is what this guards.
+  const headingTexts = await page
+    .locator("h1, h2, h3")
+    .filter({ hasNot: page.locator("[data-pending] *") })
+    .evaluateAll((els) =>
+      els.filter((el) => !el.closest("[data-pending]")).map((el) => el.textContent),
+    );
   expect(headingTexts.length).toBeGreaterThan(0);
   for (const text of headingTexts) {
     expect(text, `heading text: "${text}"`).not.toContain("[completează");
