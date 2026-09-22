@@ -27,6 +27,7 @@ export default function Proiecte() {
                 src={project.image}
                 alt={project.imageAlt}
                 variant={project.graphic}
+                label={project.image ? undefined : "[poză proiect finalizat]"}
                 ratio="aspect-[4/3]"
                 sizes="(min-width: 768px) 33vw, 100vw"
               />

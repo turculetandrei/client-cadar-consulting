@@ -180,6 +180,14 @@ export const testimoniale = {
   ],
 };
 
+// ⚠ NU ESTE AFIȘAT NICĂIERI PE SITE.
+//
+// Secțiunea „Au lucrat cu noi" a fost scoasă din pagină la cererea
+// clientului. Conținutul este păstrat aici pentru cazul în care se
+// reintroduce, dar `clienti` nu este importat de nicio componentă —
+// verifică cu `grep -r clienti src/` înainte să presupui că se vede.
+//
+// Dacă nu se reintroduce, poate fi șters complet.
 export const clienti = {
   title: "Au lucrat cu noi",
   items: [

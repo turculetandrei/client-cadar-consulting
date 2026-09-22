@@ -25,6 +25,7 @@ export default function Echipa() {
                 src={person.image}
                 alt={person.imageAlt}
                 variant={person.graphic}
+                label={person.image ? undefined : "[poză portret echipă]"}
                 ratio="aspect-[3/4]"
                 sizes="(min-width: 640px) 33vw, 100vw"
               />

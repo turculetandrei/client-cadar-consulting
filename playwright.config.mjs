@@ -8,6 +8,12 @@ export default defineConfig({
     command: "npm run build && npm run start",
     url: "http://localhost:3000",
     timeout: 180000,
-    reuseExistingServer: true,
+    // Deliberately false. With `true`, any server already listening on 3000 —
+    // including a stale one from an earlier build — is reused and the
+    // `npm run build` above never runs, so the suite silently tests old code.
+    // That happened here: six passing tests reported as failures against a
+    // build from twenty minutes earlier. Slower, but the results mean
+    // something.
+    reuseExistingServer: false,
   },
 });

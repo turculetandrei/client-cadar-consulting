@@ -55,9 +55,28 @@ Dacă deploy cu `--omit=dev` / `npm ci --production`, se strică image optimizat
 
 Nu pune date inventate (CUI/email/nr. înregistrare fals) — `tests/content.test.js` blochează `npm test` dacă detectează așa ceva în `src/content/`.
 
-**4. Fotografii** — site-ul merge complet fără ele (fiecare zonă de imagine afișează un desen tehnic). Când apar: pui fișierul în `public/images/`, setezi `image` + `imageAlt` în fișierul de conținut, layout-ul nu se schimbă. Lista completă cu rapoarte și dimensiuni minime: `public/images/README.md`.
+**4. Fotografii** — 6 zone așteaptă poze reale și sunt marcate vizibil pe pagină: cele 3 carduri de proiect („[poză proiect finalizat]") și cele 3 portrete de echipă („[poză portret echipă]"). Hero-ul și Despre folosesc desene tehnice ca alegere de design, nu ca placeholder — pot rămâne așa sau pot fi înlocuite cu poze.
+
+Site-ul merge complet fără ele (fiecare zonă de imagine afișează un desen tehnic). Când apar: pui fișierul în `public/images/`, setezi `image` + `imageAlt` în fișierul de conținut, layout-ul nu se schimbă. Lista completă cu rapoarte și dimensiuni minime: `public/images/README.md`.
 
 Hero-ul comută automat pe layout-ul cu poză (imagine în stânga, text pe panou midnight în dreapta) când `hero.image` nu mai e `null`.
+
+**Text scris de noi — de confirmat cu clientul**
+
+Următoarele nu există pe site-ul vechi; au fost scrise ca să funcționeze structura paginii. Sunt derivate din materialul clientului, dar clientul nu le-a aprobat. De trecut prin el înainte de lansare:
+
+| Ce | Fișier |
+|---|---|
+| `hero.subtitle` | `src/content/hero.js` |
+| `proces.title` — „De la prima analiză până la predarea proiectului" | `src/content/servicii.js` |
+| cele 5 rezumate de etapă (`phases[].summary`) | `src/content/servicii.js` |
+| `trust.title` — „Ce primiți de la prima discuție" | `src/content/homepage.js` |
+| `proiecte.title` + `proiecte.body` | `src/content/homepage.js` |
+| `echipa.title` + `echipa.body` | `src/content/homepage.js` |
+| `testimoniale.title` — „Ce spun clienții" | `src/content/homepage.js` |
+| `finalCta.title` + `finalCta.body` | `src/content/homepage.js` |
+
+Tot ce ține de servicii (cele 22 + 14), textul „Despre", titlul hero și numerele de telefon sunt preluate exact de pe site-ul vechi — acelea nu trebuie confirmate.
 
 **5. Logo real, când vine de la client**
 1. Adaugă-l (ex: `public/logo/logo-full.svg`)
