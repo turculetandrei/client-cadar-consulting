@@ -10,7 +10,7 @@ import site from "@/content/site";
 
 export default function Header() {
   return (
-    <header className="border-line bg-surface/90 sticky top-0 z-40 border-b backdrop-blur">
+    <header className="border-brand/60 bg-brand-dark/90 sticky top-0 z-40 border-b backdrop-blur">
       <Container className="flex h-20 items-center justify-between gap-4">
         <Link
           href="/"
@@ -18,7 +18,7 @@ export default function Header() {
           className="flex min-h-11 items-center"
         >
           <Image
-            src="/logo/logo-full.png"
+            src="/logo/logo-on-dark.png"
             alt={site.name}
             width={470}
             height={163}

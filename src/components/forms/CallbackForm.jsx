@@ -95,7 +95,7 @@ export default function CallbackForm() {
         </p>
       )}
 
-      <Button type="submit" variant="secondary" disabled={status === "sending"}>
+      <Button type="submit" disabled={status === "sending"}>
         {status === "sending" ? "Se trimite…" : "Doresc să fiu contactat"}
       </Button>
     </form>

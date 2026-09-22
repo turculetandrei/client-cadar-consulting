@@ -1,4 +1,4 @@
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Cormorant_Garamond, Inter, IBM_Plex_Mono } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import site from "@/content/site";
@@ -14,6 +14,15 @@ const cormorant = Cormorant_Garamond({
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+// Utility face for phase numbers and technical annotations.
+// latin-ext is required here too — annotations carry Romanian diacritics.
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
@@ -34,7 +43,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ro" className={`${cormorant.variable} ${inter.variable}`}>
+    <html lang="ro" className={`${cormorant.variable} ${inter.variable} ${plexMono.variable}`}>
       <body>
         <a
           href="#continut"

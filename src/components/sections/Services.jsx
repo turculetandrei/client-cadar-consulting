@@ -16,14 +16,14 @@ export default function Services() {
       <div className="mt-12 flex flex-col gap-12 md:gap-16">
         {servicii.phases.map((phase) => (
           <Reveal key={phase.id}>
-            <div className="grid gap-6 md:grid-cols-[minmax(0,18rem)_1fr] md:gap-12">
+            <div className="bg-brand relative isolate overflow-hidden rounded-sm p-8 md:p-10 lg:grid lg:grid-cols-[minmax(0,17rem)_1fr] lg:gap-12">
               <div>
-                <span className="text-accent font-display text-2xl">{phase.step}</span>
-                <h3 className="text-h3 mt-1 font-medium">{phase.title}</h3>
+                <span className="text-accent font-mono block text-xs tracking-[0.2em]">{phase.step}</span>
+                <h3 className="text-h3 text-surface mt-3 font-medium">{phase.title}</h3>
               </div>
-              <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+              <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:mt-0 lg:grid-cols-2">
                 {phase.items.map((item) => (
-                  <li key={item} className="text-ink flex gap-3 text-sm leading-relaxed">
+                  <li key={item} className="text-surface/80 flex gap-3 text-sm leading-relaxed">
                     <span aria-hidden="true" className="text-accent mt-1 shrink-0">
                       —
                     </span>

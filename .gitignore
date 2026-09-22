@@ -58,3 +58,6 @@ CLAUDE.md
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# client reference boards (not part of the deliverable)
+aesthetic*.jpeg

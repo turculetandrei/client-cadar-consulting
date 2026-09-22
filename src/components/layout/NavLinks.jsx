@@ -71,7 +71,7 @@ export default function NavLinks() {
             href={item.href}
             aria-current={isActive ? "location" : undefined}
             className={`text-sm font-medium transition-colors ${
-              isActive ? "text-brand" : "text-ink hover:text-brand"
+              isActive ? "text-accent" : "text-surface/75 hover:text-surface"
             }`}
           >
             {item.label}

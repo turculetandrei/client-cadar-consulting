@@ -57,7 +57,7 @@ export default function MobileMenu({ items }) {
         onClick={() => setOpen(true)}
         aria-label="Deschide meniul"
         aria-expanded={open}
-        className="text-brand flex size-11 items-center justify-center lg:hidden"
+        className="text-surface flex size-11 items-center justify-center lg:hidden"
       >
         <span aria-hidden="true" className="text-2xl leading-none">
           ☰

@@ -1,18 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand — sampled from Logo.jpeg. Swap these when the style guide arrives. */
-  --color-brand: #1b3a5f;
-  --color-brand-dark: #12283f;
-  --color-accent: #a07c4a;
-  --color-ink: #1a1a1a;
-  --color-muted: #5c6470;
+  /* Brand palette, synthesised from the client's five reference boards.
+     One accent only: gold. A second warm (copper) was considered and cut —
+     two competing warms read cheaper than one used with discipline. */
+  --color-brand: #1f2a44; /* Navy */
+  --color-brand-dark: #111b2f; /* Midnight — hero and deep bands */
+  --color-accent: #c6a75e; /* Soft Gold — the single accent */
+  --color-ink: #2a1b15; /* Espresso */
+  --color-muted: #8e887f; /* Rainy Mist */
   --color-surface: #ffffff;
-  --color-surface-alt: #f7f4ee;
-  --color-line: #e4e0d8;
+  --color-surface-alt: #e8dcc8; /* Warm Beige */
+  --color-line: #d4c9c7;
 
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-body: var(--font-inter), system-ui, sans-serif;
+  /* Utility face: phase numbers, dimension marks, technical annotations. */
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
   /* Fluid display type — scales continuously, no breakpoint jumps. */
   --text-display: clamp(2.5rem, 1.6rem + 3.8vw, 4.5rem);

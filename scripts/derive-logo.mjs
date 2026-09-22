@@ -57,3 +57,29 @@ await sharp(cData, { raw: { width: cInfo.width, height: cInfo.height, channels: 
   .toFile("public/logo/logo-mark.png");
 
 console.log("wrote public/logo/logo-full.png and logo-mark.png", info.width, info.height, cInfo.width, cInfo.height);
+
+// Light variant for dark fields (the midnight header/footer).
+// Recolours every opaque pixel to the cream surface token, preserving the
+// alpha matte, so the wordmark reads on navy without a second source file.
+{
+  const CREAM = [232, 220, 200]; // --color-surface-alt #E8DCC8
+  const { data, info } = await sharp("public/logo/logo-full.png")
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  for (let i = 0; i < data.length; i += info.channels) {
+    if (data[i + info.channels - 1] === 0) continue; // fully transparent
+    data[i] = CREAM[0];
+    data[i + 1] = CREAM[1];
+    data[i + 2] = CREAM[2];
+  }
+
+  await sharp(data, {
+    raw: { width: info.width, height: info.height, channels: info.channels },
+  })
+    .png()
+    .toFile("public/logo/logo-on-dark.png");
+
+  console.log("wrote public/logo/logo-on-dark.png");
+}
