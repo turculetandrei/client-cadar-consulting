@@ -89,11 +89,23 @@ export default function ConsultationForm() {
           />
           <span>
             Sunt de acord cu prelucrarea datelor personale și sunt de acord cu{" "}
-            <Link href="/termeni" className="text-brand underline underline-offset-2">
+            <Link
+              href="/termeni"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="acordul utilizatorului (se deschide într-o filă nouă)"
+              className="text-brand underline underline-offset-2"
+            >
               acordul utilizatorului
             </Link>{" "}
             și{" "}
-            <Link href="/politica-de-confidentialitate" className="text-brand underline underline-offset-2">
+            <Link
+              href="/politica-de-confidentialitate"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="politica de confidențialitate (se deschide într-o filă nouă)"
+              className="text-brand underline underline-offset-2"
+            >
               politica de confidențialitate
             </Link>
             .
