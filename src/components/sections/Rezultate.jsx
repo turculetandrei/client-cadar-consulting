@@ -23,7 +23,9 @@ export default function Rezultate() {
             <div key={stat.id} className="border-accent/40 border-t pt-6">
               <p className="text-display text-accent font-display leading-none">{stat.value}</p>
               <p className="text-surface/70 mt-4 text-sm">{stat.label}</p>
-              {stat.pending && <PendingTag className="mt-3">de completat</PendingTag>}
+              {(stat.demo || stat.pending) && (
+                <PendingTag className="mt-3">{stat.demo ? "date demo" : "de completat"}</PendingTag>
+              )}
             </div>
           ))}
         </Reveal>

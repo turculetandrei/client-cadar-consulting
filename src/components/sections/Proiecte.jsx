@@ -3,7 +3,7 @@ import Heading from "@/components/ui/Heading";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Button from "@/components/ui/Button";
 import PendingTag from "@/components/ui/PendingTag";
-import TechnicalField from "@/components/ui/TechnicalField";
+import TechnicalGraphic from "@/components/ui/TechnicalGraphic";
 import Reveal from "@/components/motion/Reveal";
 import Stagger, { StaggerItem } from "@/components/motion/Stagger";
 import { proiecte } from "@/content/homepage";
@@ -20,19 +20,21 @@ export default function Proiecte() {
       <Stagger className="mt-12 grid gap-8 md:grid-cols-3">
         {proiecte.items.map((project) => (
           <StaggerItem key={project.id}>
-            <article data-pending={project.pending ? "true" : undefined} className="border-line group flex h-full flex-col border">
+            <article data-pending={project.pending || project.demo ? "true" : undefined} className="border-line group flex h-full flex-col border">
               {/* Image region. Holds the technical field until the client
                   supplies a photograph; 4:3, so nothing shifts when it does. */}
               <div className="bg-brand-dark relative aspect-[4/3] overflow-hidden">
-                <TechnicalField />
+                <TechnicalGraphic variant={project.graphic} />
               </div>
 
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-center gap-3">
                   <span className="text-accent font-mono text-xs tracking-[0.2em]">
-                    {project.year}
+                    {project.year} · {project.programme}
                   </span>
-                  {project.pending && <PendingTag />}
+                  {(project.demo || project.pending) && (
+                    <PendingTag>{project.demo ? "date demo" : "exemplu"}</PendingTag>
+                  )}
                 </div>
 
                 <h3 className="text-h3 text-brand mt-3 font-medium">{project.title}</h3>
@@ -40,12 +42,12 @@ export default function Proiecte() {
 
                 <dl className="border-line text-muted font-mono mt-5 grid grid-cols-2 gap-2 border-t pt-4 text-xs">
                   <div>
-                    <dt className="sr-only">Domeniu</dt>
-                    <dd>{project.domain}</dd>
+                    <dt className="sr-only">Client</dt>
+                    <dd>{project.client}</dd>
                   </div>
                   <div>
-                    <dt className="sr-only">Valoare</dt>
-                    <dd className="text-right">{project.value}</dd>
+                    <dt className="sr-only">Domeniu și valoare</dt>
+                    <dd className="text-right">{project.domain} · {project.value}</dd>
                   </div>
                 </dl>
               </div>

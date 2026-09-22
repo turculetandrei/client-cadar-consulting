@@ -2,6 +2,27 @@
 
 Next.js App Router, JavaScript, Tailwind v4, Motion. Frontend only, zero backend/API.
 
+## ⚠ ÎNAINTE DE LANSARE — conținut demo inventat
+
+**Pagina conține date INVENTATE, ca să poată fi arătată clientului ca design finalizat. Nimic din următoarele nu este real:**
+
+| Secțiune | Ce este inventat |
+|---|---|
+| Trust band | „12 ani de activitate…” |
+| Rezultate | `150+` proiecte, `8,4 mil. €`, `94%`, `12` ani |
+| Proiecte | toate cele 3 proiecte — titlu, client, program, an, valoare, descriere |
+| Echipa | toate cele 3 persoane — nume și rol |
+
+Toate sunt în `src/content/homepage.js`, marcate `demo: true`, și se afișează pe pagină cu badge-ul vizibil **„date demo”**.
+
+**Nu șterge flag-urile `demo: true` ca să arate mai curat.** Flag-ul este ceea ce afișează badge-ul; fără el, datele inventate arată ca date reale. `tests/content.test.js` pică dacă un flag este scos iar valoarea inventată rămâne — verifică asta intenționat.
+
+Numele firmelor („Client Exemplu SRL”, „Beneficiar Demo 02”) și ale persoanelor (numele de familie „Exemplu”) sunt construite deliberat ca să nu corespundă unei firme sau unei persoane reale.
+
+**Înainte de lansare:** clientul trebuie să trimită cifrele reale, 3 proiecte reale și datele echipei. Înlocuiește valorile și șterge `demo: true` din fiecare intrare — în această ordine.
+
+Separat, mai sunt câmpuri încă necompletate (`[completează …]`): email, adresă, CUI, textele legale, testimonialele și logo-urile clienților. Caută `completează` în proiect.
+
 ## De făcut
 
 **1. `src/lib/submit-form.js` — stub, trebuie înlocuit**

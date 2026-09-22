@@ -23,7 +23,9 @@ export default function Trust() {
               </span>
               <h3 className="text-h3 text-brand mt-3 font-medium">{item.label}</h3>
               <p className="text-muted mt-3 text-sm leading-relaxed">{item.body}</p>
-              {item.pending && <PendingTag className="mt-4">de completat</PendingTag>}
+              {(item.demo || item.pending) && (
+                <PendingTag className="mt-4">{item.demo ? "date demo" : "de completat"}</PendingTag>
+              )}
             </div>
           </StaggerItem>
         ))}

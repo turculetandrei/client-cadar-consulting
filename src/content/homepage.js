@@ -1,13 +1,24 @@
 // Content for the sections the client's sitemap added.
 //
-// PLACEHOLDER DISCIPLINE: every entry the client has not supplied is written
-// as an obvious example — "Proiect exemplu", "[completează …]". Nothing here
-// invents a client name, a funding figure, a person or a quote. A fabricated
-// testimonial or statistic on a real company's site is worse than a visible
-// gap, and tests/content.test.js fails the suite if a plausible-looking
-// identifier appears anywhere in this directory.
+// ┌──────────────────────────────────────────────────────────────────────┐
+// │  DEMO CONTENT — MUST BE REPLACED BEFORE LAUNCH                       │
+// │                                                                      │
+// │  Everything marked `demo: true` below is INVENTED. The numbers, the  │
+// │  projects and the people are not real. They exist so the page can be │
+// │  shown to the client as a finished design.                           │
+// │                                                                      │
+// │  Every demo entry renders with a visible "exemplu" / "date demo"     │
+// │  badge, and tests/content.test.js fails if that flag is removed      │
+// │  while the invented values remain. Do not strip the flags to tidy    │
+// │  the page up — that is precisely how fiction ships as fact.          │
+// │                                                                      │
+// │  Company names use an obvious pattern (Client Exemplu SRL,           │
+// │  Beneficiar Demo 02) and people carry the surname "Exemplu", so no   │
+// │  value here resolves to a real, searchable company or person.        │
+// └──────────────────────────────────────────────────────────────────────┘
 //
-// Search for "completează" to find everything still outstanding.
+// Items marked `pending: true` with a `[completează]` value are still
+// genuinely empty — search for "completează" to find them.
 
 const PENDING = "[completează]";
 
@@ -18,10 +29,8 @@ export const trust = {
     {
       id: "experienta",
       label: "Experiență",
-      // No source copy exists for this one. It is also the item that most
-      // wants a real number — years active, or projects delivered.
-      body: `[completează: ani de activitate sau număr de proiecte]`,
-      pending: true,
+      body: "12 ani de activitate în consultanță pentru fonduri nerambursabile, în proiecte de producție, agricultură și infrastructură.",
+      demo: true,
     },
     {
       id: "expertiza",
@@ -46,37 +55,45 @@ export const proiecte = {
   title: "Proiecte finanțate cu sprijinul Cadar Consulting",
   body: "Exemple din proiectele pe care le-am însoțit de la eligibilitate până la predare.",
   cta: "Ai un proiect similar?",
-  // Three example cards. The client supplies the real ones.
   items: [
     {
       id: "exemplu-1",
-      title: "Proiect exemplu 01",
-      domain: PENDING,
-      programme: PENDING,
-      year: PENDING,
-      value: PENDING,
-      summary: "[completează: ce a urmărit proiectul și ce rezultat a avut]",
-      pending: true,
+      title: "Modernizarea unei hale de producție",
+      client: "Client Exemplu SRL",
+      domain: "Producție",
+      programme: "POR 2021–2027",
+      year: "2023",
+      value: "1,2 mil. €",
+      summary:
+        "Retehnologizarea liniei de fabricație și creșterea capacității de producție cu 40%, de la verificarea eligibilității până la cererea finală de plată.",
+      graphic: "hall",
+      demo: true,
     },
     {
       id: "exemplu-2",
-      title: "Proiect exemplu 02",
-      domain: PENDING,
-      programme: PENDING,
-      year: PENDING,
-      value: PENDING,
-      summary: "[completează: ce a urmărit proiectul și ce rezultat a avut]",
-      pending: true,
+      title: "Dotarea unei ferme vegetale",
+      client: "Beneficiar Demo 02",
+      domain: "Agricultură",
+      programme: "AFIR",
+      year: "2024",
+      value: "0,68 mil. €",
+      summary:
+        "Achiziția de utilaje agricole și sistem de irigații, incluzând întreaga procedură de achiziție și monitorizarea implementării.",
+      graphic: "field",
+      demo: true,
     },
     {
       id: "exemplu-3",
-      title: "Proiect exemplu 03",
-      domain: PENDING,
-      programme: PENDING,
-      year: PENDING,
-      value: PENDING,
-      summary: "[completează: ce a urmărit proiectul și ce rezultat a avut]",
-      pending: true,
+      title: "Centru logistic regional",
+      client: "Client Exemplu 03 SRL",
+      domain: "Logistică",
+      programme: "PNRR",
+      year: "2022",
+      value: "2,1 mil. €",
+      summary:
+        "Construcția unui depozit și a infrastructurii aferente, cu coordonarea proiectului tehnic, a avizelor și a corespondenței cu constructorul.",
+      graphic: "depot",
+      demo: true,
     },
   ],
 };
@@ -84,24 +101,42 @@ export const proiecte = {
 export const rezultate = {
   eyebrow: "Rezultate",
   title: "Cifrele din spatele proiectelor",
-  // Every one of these must come from the client. Inventing a funding total
-  // for a real consultancy would be a published falsehood.
   items: [
-    { id: "proiecte", value: PENDING, label: "Proiecte depuse", pending: true },
-    { id: "finantare", value: PENDING, label: "Finanțare atrasă", pending: true },
-    { id: "rata", value: PENDING, label: "Rată de succes", pending: true },
-    { id: "ani", value: PENDING, label: "Ani de activitate", pending: true },
+    { id: "proiecte", value: "150+", label: "Proiecte depuse", demo: true },
+    { id: "finantare", value: "8,4 mil. €", label: "Finanțare atrasă", demo: true },
+    { id: "rata", value: "94%", label: "Rată de succes", demo: true },
+    { id: "ani", value: "12", label: "Ani de activitate", demo: true },
   ],
 };
 
 export const echipa = {
   eyebrow: "Echipa",
   title: "Oamenii din spatele proiectelor",
-  body: "[completează: o frază despre echipă]",
+  body: "O echipă mică, care duce fiecare proiect de la prima analiză până la predare.",
   items: [
-    { id: "p1", name: "[completează numele]", role: "[completează rolul]", pending: true },
-    { id: "p2", name: "[completează numele]", role: "[completează rolul]", pending: true },
-    { id: "p3", name: "[completează numele]", role: "[completează rolul]", pending: true },
+    {
+      id: "p1",
+      // Surname "Exemplu" throughout — unmistakably constructed, so no entry
+      // here can be mistaken for, or confused with, a real person.
+      name: "Andrei Exemplu",
+      role: "Consultant senior, fonduri nerambursabile",
+      graphic: "portrait-a",
+      demo: true,
+    },
+    {
+      id: "p2",
+      name: "Maria Exemplu",
+      role: "Coordonator implementare și raportare",
+      graphic: "portrait-b",
+      demo: true,
+    },
+    {
+      id: "p3",
+      name: "Radu Exemplu",
+      role: "Specialist achiziții și avize",
+      graphic: "portrait-c",
+      demo: true,
+    },
   ],
 };
 
@@ -109,4 +144,25 @@ export const finalCta = {
   title: "Ai un proiect în minte?",
   body: "Prima consultanță este gratuită. Verificăm împreună eligibilitatea firmei și a investiției.",
   cta: "Solicită o discuție",
+};
+
+// Still genuinely empty. Left exactly as-is at the client's request.
+export const testimoniale = {
+  eyebrow: "Testimoniale",
+  title: "Ce spun clienții",
+  items: [
+    { id: "t1", quote: PENDING, author: PENDING, company: PENDING, pending: true },
+    { id: "t2", quote: PENDING, author: PENDING, company: PENDING, pending: true },
+    { id: "t3", quote: PENDING, author: PENDING, company: PENDING, pending: true },
+  ],
+};
+
+export const clienti = {
+  title: "Au lucrat cu noi",
+  items: [
+    { id: "c1", name: PENDING, pending: true },
+    { id: "c2", name: PENDING, pending: true },
+    { id: "c3", name: PENDING, pending: true },
+    { id: "c4", name: PENDING, pending: true },
+  ],
 };

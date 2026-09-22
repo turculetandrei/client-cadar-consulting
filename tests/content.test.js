@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import servicii from "@/content/servicii";
 import site from "@/content/site";
+import * as homepage from "@/content/homepage";
 
 const CEDILLA = /[şţŞŢ]/; // ş ţ Ş Ţ — forbidden
 
@@ -102,5 +103,66 @@ describe("pending content slots", () => {
       if (REG_NUMBER_RE.test(raw)) offenders.push(`${file}: trade register number`);
     }
     expect(offenders).toEqual([]);
+  });
+});
+
+// GUARD: the homepage carries INVENTED demo content — statistics, projects
+// and people that do not exist — so the page can be shown to the client as a
+// finished design. Every such entry must stay flagged `demo: true`, because
+// the flag is what renders the visible "date demo" badge.
+//
+// Stripping the flags to tidy the page up is exactly how fiction ships as
+// fact on a real company's site. This test makes that impossible to do
+// quietly: remove a flag and the suite goes red.
+describe("demo content stays labelled", () => {
+  const DEMO_FINGERPRINTS = [
+    // Invented values. If one of these appears, its entry must be flagged.
+    "12 ani de activitate",
+    "150+",
+    "8,4 mil. €",
+    "94%",
+    "Client Exemplu",
+    "Beneficiar Demo",
+    "Andrei Exemplu",
+    "Maria Exemplu",
+    "Radu Exemplu",
+  ];
+
+  it("flags every invented entry with demo: true", () => {
+    const { trust, proiecte, rezultate, echipa } = homepage;
+    const entries = [
+      ...trust.items,
+      ...proiecte.items,
+      ...rezultate.items,
+      ...echipa.items,
+    ];
+
+    for (const entry of entries) {
+      const blob = JSON.stringify(entry);
+      const invented = DEMO_FINGERPRINTS.some((f) => blob.includes(f));
+      if (invented) {
+        expect(entry.demo, `invented entry is not flagged: ${blob.slice(0, 80)}`).toBe(true);
+      }
+    }
+  });
+
+  it("still has demo entries to flag — the guard is not vacuous", () => {
+    const flagged = [
+      ...homepage.trust.items,
+      ...homepage.proiecte.items,
+      ...homepage.rezultate.items,
+      ...homepage.echipa.items,
+    ].filter((e) => e.demo === true);
+    expect(flagged.length).toBeGreaterThanOrEqual(10);
+  });
+
+  it("invents no company that could be mistaken for a real one", () => {
+    for (const project of homepage.proiecte.items) {
+      // Every fictional client must carry an obvious marker.
+      expect(project.client).toMatch(/Exemplu|Demo/);
+    }
+    for (const person of homepage.echipa.items) {
+      expect(person.name).toMatch(/Exemplu/);
+    }
   });
 });
