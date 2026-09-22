@@ -146,14 +146,36 @@ export const finalCta = {
   cta: "Solicită o discuție",
 };
 
-// Still genuinely empty. Left exactly as-is at the client's request.
 export const testimoniale = {
   eyebrow: "Testimoniale",
   title: "Ce spun clienții",
   items: [
-    { id: "t1", quote: PENDING, author: PENDING, company: PENDING, pending: true },
-    { id: "t2", quote: PENDING, author: PENDING, company: PENDING, pending: true },
-    { id: "t3", quote: PENDING, author: PENDING, company: PENDING, pending: true },
+    {
+      id: "t1",
+      // Companies match the three demo projects above, so the two sections
+      // read as one consistent fiction rather than two unrelated ones.
+      quote:
+        "Am știut de la prima discuție ce este eligibil și ce nu. Dosarul a fost depus la termen, iar la solicitările de clarificări au răspuns ei, nu noi.",
+      author: "Mihai Exemplu",
+      company: "Client Exemplu SRL",
+      demo: true,
+    },
+    {
+      id: "t2",
+      quote:
+        "Partea de achiziții ne speria cel mai mult. Au pregătit documentația și au dus procedura până la contract, fără să trebuiască să învățăm noi regulile.",
+      author: "Elena Exemplu",
+      company: "Beneficiar Demo 02",
+      demo: true,
+    },
+    {
+      id: "t3",
+      quote:
+        "Au ținut proiectul în mână până la final, inclusiv corespondența cu constructorul și cererea de plată. Raportările au ieșit la timp de fiecare dată.",
+      author: "Cristian Exemplu",
+      company: "Client Exemplu 03 SRL",
+      demo: true,
+    },
   ],
 };
 

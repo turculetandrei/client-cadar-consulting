@@ -12,6 +12,7 @@ Next.js App Router, JavaScript, Tailwind v4, Motion. Frontend only, zero backend
 | Rezultate | `150+` proiecte, `8,4 mil. €`, `94%`, `12` ani |
 | Proiecte | toate cele 3 proiecte — titlu, client, program, an, valoare, descriere |
 | Echipa | toate cele 3 persoane — nume și rol |
+| Testimoniale | toate cele 3 testimoniale — citat, autor, firmă |
 
 Toate sunt în `src/content/homepage.js`, marcate `demo: true`, și se afișează pe pagină cu badge-ul vizibil **„date demo”**.
 
@@ -21,7 +22,7 @@ Numele firmelor („Client Exemplu SRL”, „Beneficiar Demo 02”) și ale per
 
 **Înainte de lansare:** clientul trebuie să trimită cifrele reale, 3 proiecte reale și datele echipei. Înlocuiește valorile și șterge `demo: true` din fiecare intrare — în această ordine.
 
-Separat, mai sunt câmpuri încă necompletate (`[completează …]`): email, adresă, CUI, textele legale, testimonialele și logo-urile clienților. Caută `completează` în proiect.
+Separat, mai sunt câmpuri încă necompletate (`[completează …]`): email, adresă, CUI, textele legale și logo-urile clienților („Au lucrat cu noi" — conținutul există în `homepage.js` dar nu este afișat pe pagină). Caută `completează` în proiect.
 
 ## De făcut
 

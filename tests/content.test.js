@@ -126,15 +126,19 @@ describe("demo content stays labelled", () => {
     "Andrei Exemplu",
     "Maria Exemplu",
     "Radu Exemplu",
+    "Mihai Exemplu",
+    "Elena Exemplu",
+    "Cristian Exemplu",
   ];
 
   it("flags every invented entry with demo: true", () => {
-    const { trust, proiecte, rezultate, echipa } = homepage;
+    const { trust, proiecte, rezultate, echipa, testimoniale } = homepage;
     const entries = [
       ...trust.items,
       ...proiecte.items,
       ...rezultate.items,
       ...echipa.items,
+      ...testimoniale.items,
     ];
 
     for (const entry of entries) {
@@ -152,8 +156,9 @@ describe("demo content stays labelled", () => {
       ...homepage.proiecte.items,
       ...homepage.rezultate.items,
       ...homepage.echipa.items,
+      ...homepage.testimoniale.items,
     ].filter((e) => e.demo === true);
-    expect(flagged.length).toBeGreaterThanOrEqual(10);
+    expect(flagged.length).toBeGreaterThanOrEqual(13);
   });
 
   it("invents no company that could be mistaken for a real one", () => {
@@ -163,6 +168,10 @@ describe("demo content stays labelled", () => {
     }
     for (const person of homepage.echipa.items) {
       expect(person.name).toMatch(/Exemplu/);
+    }
+    for (const t of homepage.testimoniale.items) {
+      expect(t.author).toMatch(/Exemplu/);
+      expect(t.company).toMatch(/Exemplu|Demo/);
     }
   });
 });
