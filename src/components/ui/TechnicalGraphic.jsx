@@ -151,7 +151,37 @@ function Portrait({ seed = 0 }) {
   );
 }
 
+function Dossier() {
+  // The funding file itself — three stacked sheets, annotated and stamped.
+  // It is the thing Cadar actually produces, so it earns the Despre slot
+  // better than a generic illustration would.
+  const sheet = (x, y, o) => (
+    <g opacity={o}>
+      <path d={`M${x} ${y}h108v146H${x}z`} {...STROKE} />
+      <path d={`M${x + 14} ${y + 26}h64M${x + 14} ${y + 44}h80M${x + 14} ${y + 62}h52`} {...STROKE} opacity="0.55" />
+      <path d={`M${x + 14} ${y + 88}h80M${x + 14} ${y + 106}h58`} {...STROKE} opacity="0.4" />
+    </g>
+  );
+
+  return (
+    <g className="text-accent">
+      {sheet(48, 28, 0.35)}
+      {sheet(66, 46, 0.6)}
+      {sheet(84, 64, 1)}
+
+      {/* Approval mark on the top sheet */}
+      <circle cx="206" cy="150" r="22" {...STROKE} opacity="0.85" />
+      <path d="M196 150l7 8 14-17" {...STROKE} strokeWidth="1.75" />
+
+      {/* Dimension callouts down the right edge */}
+      <path d="M236 64v146M230 64h12M230 210h12" {...STROKE} opacity="0.45" />
+      <path d="M236 137h20" {...STROKE} opacity="0.3" />
+    </g>
+  );
+}
+
 const VARIANTS = {
+  dossier: { node: <Dossier />, label: "Schemă tehnică: dosarul cererii de finanțare" },
   hall: { node: <Hall />, label: "Schemă tehnică: hală de producție" },
   field: { node: <Field />, label: "Schemă tehnică: teren agricol cu irigații" },
   depot: { node: <Depot />, label: "Schemă tehnică: centru logistic" },

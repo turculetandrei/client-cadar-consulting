@@ -5,7 +5,6 @@ import About from "@/components/sections/About";
 import Services from "@/components/sections/Services";
 import Process from "@/components/sections/Process";
 import Proiecte from "@/components/sections/Proiecte";
-import Rezultate from "@/components/sections/Rezultate";
 import Echipa from "@/components/sections/Echipa";
 import Testimoniale from "@/components/sections/Testimoniale";
 import FinalCta from "@/components/sections/FinalCta";
@@ -20,7 +19,6 @@ export default function HomePage() {
       <Services />
       <Process />
       <Proiecte />
-      <Rezultate />
       <Echipa />
       <Testimoniale />
       <FreeConsultation />

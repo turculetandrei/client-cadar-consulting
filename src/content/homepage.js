@@ -98,17 +98,6 @@ export const proiecte = {
   ],
 };
 
-export const rezultate = {
-  eyebrow: "Rezultate",
-  title: "Cifrele din spatele proiectelor",
-  items: [
-    { id: "proiecte", value: "150+", label: "Proiecte depuse", demo: true },
-    { id: "finantare", value: "8,4 mil. €", label: "Finanțare atrasă", demo: true },
-    { id: "rata", value: "94%", label: "Rată de succes", demo: true },
-    { id: "ani", value: "12", label: "Ani de activitate", demo: true },
-  ],
-};
-
 export const echipa = {
   eyebrow: "Echipa",
   title: "Oamenii din spatele proiectelor",

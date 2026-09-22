@@ -132,11 +132,10 @@ describe("demo content stays labelled", () => {
   ];
 
   it("flags every invented entry with demo: true", () => {
-    const { trust, proiecte, rezultate, echipa, testimoniale } = homepage;
+    const { trust, proiecte, echipa, testimoniale } = homepage;
     const entries = [
       ...trust.items,
       ...proiecte.items,
-      ...rezultate.items,
       ...echipa.items,
       ...testimoniale.items,
     ];
@@ -154,11 +153,10 @@ describe("demo content stays labelled", () => {
     const flagged = [
       ...homepage.trust.items,
       ...homepage.proiecte.items,
-      ...homepage.rezultate.items,
       ...homepage.echipa.items,
       ...homepage.testimoniale.items,
     ].filter((e) => e.demo === true);
-    expect(flagged.length).toBeGreaterThanOrEqual(13);
+    expect(flagged.length).toBeGreaterThanOrEqual(9);
   });
 
   it("invents no company that could be mistaken for a real one", () => {
