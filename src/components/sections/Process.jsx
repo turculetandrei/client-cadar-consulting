@@ -8,7 +8,7 @@ import servicii, { proces } from "@/content/servicii";
 
 export default function Process() {
   return (
-    <Section id="cum-lucram">
+    <Section id="cum-lucram" spacious>
       <Reveal className="max-w-3xl">
         <Eyebrow>{proces.eyebrow}</Eyebrow>
         <Heading level={2}>{proces.title}</Heading>

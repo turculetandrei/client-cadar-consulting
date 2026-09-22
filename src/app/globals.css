@@ -120,3 +120,17 @@
     stroke-dashoffset: 0 !important;
   }
 }
+
+/* Two adjacent sections with the SAME background have no visible boundary
+   between them, so their doubled vertical padding reads as dead space rather
+   than rhythm — measured at 256px of empty beige between Despre and Servicii.
+   Where the background changes, the gap is doing real work and is left alone. */
+/* Deliberately UNLAYERED. Tailwind's utilities layer beats @layer
+   components, so a rule placed there loses to the py-* utility on the
+   element and silently does nothing — which is exactly what happened on the
+   first attempt. Unlayered declarations win over layered ones. */
+section[data-tone="default"] + section[data-tone="default"],
+section[data-tone="alt"] + section[data-tone="alt"],
+section[data-tone="brand"] + section[data-tone="brand"] {
+  padding-top: 0;
+}

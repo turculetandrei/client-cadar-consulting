@@ -10,7 +10,7 @@ import BlueprintBuilding from "@/components/motion/BlueprintBuilding";
 // Deliberately sparse: the drawing is the content, the copy just frames it.
 export default function Santier() {
   return (
-    <Section tone="brand" className="relative isolate overflow-hidden">
+    <Section tone="brand" spacious className="relative isolate overflow-hidden">
       <TechnicalField className="opacity-40" />
 
       <div className="relative">
