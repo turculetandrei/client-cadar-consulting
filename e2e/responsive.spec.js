@@ -125,3 +125,33 @@ test("all 14 optional services are visible without interaction", async ({ page }
   // contract services) plus the 14 optional = 38.
   await expect(page.locator("#servicii li")).toHaveCount(38);
 });
+
+// The phase stations are a disclosure. Hover drives it on pointer devices,
+// but touch and keyboard users go through the button — so that path is what
+// gets tested here. A hover-only implementation would pass a mouse test and
+// leave phones with no way in at all.
+test("phase stations disclose their services on tap", async ({ browser }) => {
+  // A real touch context, not a mouse click. Browsers emit emulated mouse
+  // events after a tap, and an implementation that opens on hover then
+  // toggles on click closes the panel instantly on a phone — which is
+  // exactly the bug this caught. A mouse-click test would have passed it.
+  const ctx = await browser.newContext({ hasTouch: true, viewport: { width: 390, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto("/");
+
+  const station = page.getByRole("button", { name: "Elaborarea proiectului" });
+  await expect(station).toHaveAttribute("aria-expanded", "false");
+
+  await station.tap();
+  await expect(station).toHaveAttribute("aria-expanded", "true");
+
+  // The panel it controls must actually show service items.
+  const panelId = await station.getAttribute("aria-controls");
+  await expect(page.locator(`#${panelId} li`).first()).toBeVisible();
+
+  // Tapping again closes it.
+  await station.tap();
+  await expect(station).toHaveAttribute("aria-expanded", "false");
+
+  await ctx.close();
+});

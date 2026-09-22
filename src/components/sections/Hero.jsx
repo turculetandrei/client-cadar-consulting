@@ -23,7 +23,7 @@ export default function Hero() {
 
   return (
     <section className="bg-brand-dark relative isolate overflow-hidden">
-      {!hasPhoto && <TechnicalField className="opacity-50" />}
+      {!hasPhoto && <TechnicalField className="hero-grid-in opacity-50" />}
 
       {hasPhoto && (
         <>
@@ -63,25 +63,25 @@ export default function Hero() {
           }
         >
           <div>
-            <FadeIn>
+            <FadeIn delay={0.22}>
               <p className="text-accent font-mono text-xs uppercase tracking-[0.22em]">
                 {hero.eyebrow}
               </p>
             </FadeIn>
 
-            <FadeIn delay={0.06}>
+            <FadeIn delay={0.3}>
               <Heading level={1} size="display" className="text-surface mt-6">
                 {hero.title}
               </Heading>
             </FadeIn>
 
-            <FadeIn delay={0.12}>
+            <FadeIn delay={0.38}>
               <p className="text-surface/75 mt-6 max-w-xl text-base leading-relaxed md:text-lg">
                 {hero.subtitle}
               </p>
             </FadeIn>
 
-            <FadeIn delay={0.18}>
+            <FadeIn delay={0.46}>
               <div className="mt-10 flex flex-wrap gap-3">
                 <Button as="a" href="#contact">
                   {hero.cta}
