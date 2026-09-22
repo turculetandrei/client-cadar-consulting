@@ -105,26 +105,6 @@ export const echipa = {
   ],
 };
 
-export const testimoniale = {
-  eyebrow: "Testimoniale",
-  title: "Ce spun clienții",
-  items: [
-    { id: "t1", quote: "[completează testimonialul]", author: "[completează]", company: "[completează]", pending: true },
-    { id: "t2", quote: "[completează testimonialul]", author: "[completează]", company: "[completează]", pending: true },
-    { id: "t3", quote: "[completează testimonialul]", author: "[completează]", company: "[completează]", pending: true },
-  ],
-};
-
-export const clienti = {
-  title: "Au lucrat cu noi",
-  items: [
-    { id: "c1", name: "[completează]", pending: true },
-    { id: "c2", name: "[completează]", pending: true },
-    { id: "c3", name: "[completează]", pending: true },
-    { id: "c4", name: "[completează]", pending: true },
-  ],
-};
-
 export const finalCta = {
   title: "Ai un proiect în minte?",
   body: "Prima consultanță este gratuită. Verificăm împreună eligibilitatea firmei și a investiției.",
