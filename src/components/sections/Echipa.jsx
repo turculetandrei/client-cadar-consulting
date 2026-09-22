@@ -2,7 +2,7 @@ import Section from "@/components/layout/Section";
 import Heading from "@/components/ui/Heading";
 import Eyebrow from "@/components/ui/Eyebrow";
 import PendingTag from "@/components/ui/PendingTag";
-import TechnicalGraphic from "@/components/ui/TechnicalGraphic";
+import ImageSlot from "@/components/ui/ImageSlot";
 import Reveal from "@/components/motion/Reveal";
 import Stagger, { StaggerItem } from "@/components/motion/Stagger";
 import { echipa } from "@/content/homepage";
@@ -21,9 +21,13 @@ export default function Echipa() {
           <StaggerItem key={person.id}>
             <div data-pending={person.pending || person.demo ? "true" : undefined}>
               {/* Portrait region, 3:4. */}
-              <div className="bg-brand-dark relative aspect-[3/4] overflow-hidden">
-                <TechnicalGraphic variant={person.graphic} />
-              </div>
+              <ImageSlot
+                src={person.image}
+                alt={person.imageAlt}
+                variant={person.graphic}
+                ratio="aspect-[3/4]"
+                sizes="(min-width: 640px) 33vw, 100vw"
+              />
               <div className="mt-5 flex items-start justify-between gap-3">
                 <div>
                   <h3 className="text-h3 text-brand font-medium">{person.name}</h3>

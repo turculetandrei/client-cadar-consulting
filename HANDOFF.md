@@ -55,7 +55,11 @@ Dacă deploy cu `--omit=dev` / `npm ci --production`, se strică image optimizat
 
 Nu pune date inventate (CUI/email/nr. înregistrare fals) — `tests/content.test.js` blochează `npm test` dacă detectează așa ceva în `src/content/`.
 
-**4. Logo real, când vine de la client**
+**4. Fotografii** — site-ul merge complet fără ele (fiecare zonă de imagine afișează un desen tehnic). Când apar: pui fișierul în `public/images/`, setezi `image` + `imageAlt` în fișierul de conținut, layout-ul nu se schimbă. Lista completă cu rapoarte și dimensiuni minime: `public/images/README.md`.
+
+Hero-ul comută automat pe layout-ul cu poză (imagine în stânga, text pe panou midnight în dreapta) când `hero.image` nu mai e `null`.
+
+**5. Logo real, când vine de la client**
 1. Adaugă-l (ex: `public/logo/logo-full.svg`)
 2. Update `<Image src="/logo/logo-full.png">` în `Header.jsx` și `Footer.jsx`
 3. Regenerează `src/app/icon.png` la dimensiune favicon (comandă `sharp` în `public/logo/README.md`)

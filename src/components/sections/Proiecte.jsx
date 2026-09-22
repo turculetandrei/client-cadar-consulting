@@ -3,7 +3,7 @@ import Heading from "@/components/ui/Heading";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Button from "@/components/ui/Button";
 import PendingTag from "@/components/ui/PendingTag";
-import TechnicalGraphic from "@/components/ui/TechnicalGraphic";
+import ImageSlot from "@/components/ui/ImageSlot";
 import Reveal from "@/components/motion/Reveal";
 import Stagger, { StaggerItem } from "@/components/motion/Stagger";
 import { proiecte } from "@/content/homepage";
@@ -23,9 +23,13 @@ export default function Proiecte() {
             <article data-pending={project.pending || project.demo ? "true" : undefined} className="border-line group flex h-full flex-col border">
               {/* Image region. Holds the technical field until the client
                   supplies a photograph; 4:3, so nothing shifts when it does. */}
-              <div className="bg-brand-dark relative aspect-[4/3] overflow-hidden">
-                <TechnicalGraphic variant={project.graphic} />
-              </div>
+              <ImageSlot
+                src={project.image}
+                alt={project.imageAlt}
+                variant={project.graphic}
+                ratio="aspect-[4/3]"
+                sizes="(min-width: 768px) 33vw, 100vw"
+              />
 
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-center gap-3">

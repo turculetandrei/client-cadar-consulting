@@ -66,6 +66,8 @@ export const proiecte = {
       value: "1,2 mil. €",
       summary:
         "Retehnologizarea liniei de fabricație și creșterea capacității de producție cu 40%, de la verificarea eligibilității până la cererea finală de plată.",
+      image: null,
+      imageAlt: "",
       graphic: "hall",
       demo: true,
     },
@@ -79,6 +81,8 @@ export const proiecte = {
       value: "0,68 mil. €",
       summary:
         "Achiziția de utilaje agricole și sistem de irigații, incluzând întreaga procedură de achiziție și monitorizarea implementării.",
+      image: null,
+      imageAlt: "",
       graphic: "field",
       demo: true,
     },
@@ -92,6 +96,8 @@ export const proiecte = {
       value: "2,1 mil. €",
       summary:
         "Construcția unui depozit și a infrastructurii aferente, cu coordonarea proiectului tehnic, a avizelor și a corespondenței cu constructorul.",
+      image: null,
+      imageAlt: "",
       graphic: "depot",
       demo: true,
     },
@@ -109,6 +115,8 @@ export const echipa = {
       // here can be mistaken for, or confused with, a real person.
       name: "Andrei Exemplu",
       role: "Consultant senior, fonduri nerambursabile",
+      image: null,
+      imageAlt: "",
       graphic: "portrait-a",
       demo: true,
     },
@@ -116,6 +124,8 @@ export const echipa = {
       id: "p2",
       name: "Maria Exemplu",
       role: "Coordonator implementare și raportare",
+      image: null,
+      imageAlt: "",
       graphic: "portrait-b",
       demo: true,
     },
@@ -123,6 +133,8 @@ export const echipa = {
       id: "p3",
       name: "Radu Exemplu",
       role: "Specialist achiziții și avize",
+      image: null,
+      imageAlt: "",
       graphic: "portrait-c",
       demo: true,
     },

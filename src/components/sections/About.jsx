@@ -1,5 +1,5 @@
 import Section from "@/components/layout/Section";
-import TechnicalGraphic from "@/components/ui/TechnicalGraphic";
+import ImageSlot from "@/components/ui/ImageSlot";
 import Heading from "@/components/ui/Heading";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/motion/Reveal";
@@ -18,9 +18,12 @@ export default function About() {
             aria-hidden="true"
             className="border-accent/55 absolute -bottom-4 -right-4 top-8 w-2/3 rounded-sm border"
           />
-          <div className="bg-brand-dark relative aspect-[4/3] overflow-hidden rounded-sm">
-            <TechnicalGraphic variant="dossier" />
-          </div>
+          <ImageSlot
+            src={despre.image}
+            alt={despre.imageAlt}
+            variant="dossier"
+            ratio="aspect-[4/3]"
+          />
         </div>
 
         <div>
