@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand — sampled from Logo.jpeg. Swap these when the style guide arrives. */
+  --color-brand: #1b3a5f;
+  --color-brand-dark: #12283f;
+  --color-accent: #a07c4a;
+  --color-ink: #1a1a1a;
+  --color-muted: #5c6470;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f7f4ee;
+  --color-line: #e4e0d8;
+
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
+  /* Fluid display type — scales continuously, no breakpoint jumps. */
+  --text-display: clamp(2.5rem, 1.6rem + 3.8vw, 4.5rem);
+  --text-h1: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --text-h2: clamp(1.6rem, 1.25rem + 1.6vw, 2.5rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-brand);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

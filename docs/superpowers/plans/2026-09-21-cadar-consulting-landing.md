@@ -13,7 +13,7 @@
 Every task's requirements implicitly include this section.
 
 - **JavaScript only.** No TypeScript, no `.ts`/`.tsx` files.
-- **Zero literal colour values in `src/components/` and `src/app/page.jsx`.** Never `#1B3A5F`, never `bg-[#...]`, never `bg-navy-800`. Only semantic token classes: `bg-brand`, `text-muted`, `border-line`. Enforced by a test in Task 3.
+- **Zero literal colour values anywhere in `src/components/` or `src/app/`** (all `.js`/`.jsx` files, recursively — including `layout.jsx` and every route). Never `#1B3A5F`, never `bg-[#...]`, never `bg-navy-800`, never `from-red-500`/`ring-blue-400`, never `rgb()`/`hsl()`/`oklch()`, and **never `bg-white`/`text-black`** — `--color-surface` is white today but may not stay white, so use `bg-surface`. Only semantic token classes: `bg-brand`, `text-muted`, `border-line`. Enforced by `tests/tokens.test.js`, which is the source of truth for the exact patterns.
 - **`"use client"` may appear only in `src/components/motion/` and `src/components/forms/`.** Enforced by a test in Task 7.
 - **Romanian diacritics must be comma-below forms:** `ș` (U+0219), `ț` (U+021B), `Ș` (U+0218), `Ț` (U+021A). The cedilla lookalikes `ş ţ Ş Ţ` (U+015F, U+0163, U+015E, U+0162) are forbidden. Enforced by a test in Task 6.
 - **Fonts must load `latin-ext`**, or Romanian diacritics render from a fallback font.
@@ -159,7 +159,10 @@ Merge into the existing `"scripts"` block:
 - [ ] **Step 9: Verify the test runner starts**
 
 Run: `npm test`
-Expected: exits cleanly reporting `No test files found`.
+Expected: Vitest starts, loads `vitest.config.mjs`, and reports `No test files
+found`. Note it exits with code 1 — Vitest v5 fails a run that matched no
+tests. That is correct behaviour and needs no flag; from Task 3 onward test
+files exist and the run exits 0.
 
 - [ ] **Step 10: Commit**
 
@@ -432,12 +435,46 @@ Replace the file entirely.
 }
 ```
 
-- [ ] **Step 4: Run the tests to verify they pass**
+- [ ] **Step 4: Replace the scaffold's boilerplate page**
+
+The literal-colour test scans `src/app/page.jsx`, and `create-next-app` leaves
+that file full of stock palette classes. Without this step the guard sits red
+until Task 12, which would make every later task unable to distinguish a real
+violation from this one.
+
+Replace `src/app/page.jsx` entirely — Task 12 rewrites it anyway:
+
+```jsx
+// Placeholder. Task 12 replaces this with the real landing page sections.
+export default function HomePage() {
+  return (
+    <div className="px-5 py-24">
+      <h1>Cadar Consulting</h1>
+    </div>
+  );
+}
+```
+
+No colour classes at all. The `@layer base` rules in `globals.css` already
+style `h1`, so it renders legibly without utilities.
+
+Then delete the scaffold's unused decorative assets, which nothing references
+once the boilerplate page is gone and which should not ship in the handoff zip:
+
+```bash
+git rm public/file.svg public/globe.svg public/next.svg public/vercel.svg public/window.svg
+```
+
+Do not delete `public/logo/` — those are the real derived assets from Task 2.
+
+- [ ] **Step 5: Run the tests to verify they pass**
 
 Run: `npx vitest run tests/tokens.test.js`
-Expected: PASS, 2 tests. (The second passes vacuously — `src/components` does not exist yet. It becomes a real guard from Task 4 onward.)
+Expected: PASS, 2 tests. The second test is near-vacuous at this point
+(`src/components` does not exist yet) but it is genuinely guarding
+`src/app/page.jsx`, and it becomes a full guard from Task 4 onward.
 
-- [ ] **Step 5: Commit**
+- [ ] **Step 6: Commit**
 
 ```bash
 git add -A
@@ -691,10 +728,10 @@ export default function Eyebrow({ className = "", children }) {
 
 ```jsx
 const SIZES = {
-  display: "text-[length:var(--text-display)] leading-[1.05]",
-  h1: "text-[length:var(--text-h1)] leading-tight",
-  h2: "text-[length:var(--text-h2)] leading-tight",
-  h3: "text-[length:var(--text-h3)] leading-snug",
+  display: "text-display leading-[1.05]",
+  h1: "text-h1 leading-tight",
+  h2: "text-h2 leading-tight",
+  h3: "text-h3 leading-snug",
 };
 
 export default function Heading({ level = 2, size, className = "", children }) {
@@ -1496,7 +1533,76 @@ git commit -m "feat: add form validation and the stubbed submit-form handoff fil
 
 **Interfaces:**
 - Consumes: `validateConsultation`, `validateCallback`, `submitForm` (Task 8); `Button` (Task 5); `contact` content (Task 6)
-- Produces: `<ConsultationForm />`, `<CallbackForm />`
+- Produces: `<ConsultationForm />`, `<CallbackForm />`, and
+  `useContactForm({ formName, validate, initialValues })` returning
+  `{ values, errors, status, serverError, update, handleSubmit }`
+
+**AMENDMENT — this supersedes the component code below wherever they conflict.**
+
+Both forms share an identical state machine: values, errors, status, server
+error, a change handler and a submit handler. Extract it into
+`src/components/forms/use-contact-form.js` and have both forms use it. Each
+form keeps its own fields, its own validation function, its own copy and its
+own success message.
+
+This extraction is warranted *because* there are two uses — the project's
+"no abstraction until used twice" guardrail is satisfied by it, not broken.
+
+```js
+"use client";
+
+import { useState } from "react";
+import { submitForm } from "@/lib/submit-form";
+
+export function useContactForm({ formName, validate, initialValues }) {
+  const [values, setValues] = useState(initialValues);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [serverError, setServerError] = useState("");
+
+  const update = (key) => (event) =>
+    setValues((v) => ({
+      ...v,
+      [key]: event.target.type === "checkbox" ? event.target.checked : event.target.value,
+    }));
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setServerError("");
+
+    const found = validate(values);
+    setErrors(found);
+    if (Object.keys(found).length > 0) return;
+
+    setStatus("sending");
+    const result = await submitForm(formName, values);
+
+    if (result.ok) {
+      setStatus("success");
+      setValues(initialValues);
+    } else {
+      setStatus("error");
+      setServerError(result.error);
+    }
+  }
+
+  return { values, errors, status, serverError, update, handleSubmit };
+}
+```
+
+Each form then reduces to fields plus copy, for example:
+
+```jsx
+  const { values, errors, status, serverError, update, handleSubmit } =
+    useContactForm({ formName: "consultation", validate: validateConsultation, initialValues: EMPTY });
+```
+
+The `inputClass` string is also identical in both forms — export it once from
+`use-contact-form.js` alongside the hook rather than repeating the literal.
+
+The tests in Step 1 are unchanged: they exercise the forms through their
+rendered output, so the refactor must not require touching them. If a test
+needs changing to accommodate the hook, the hook's boundary is wrong.
 
 - [ ] **Step 1: Write the failing test**
 
@@ -1586,10 +1692,12 @@ Expected: FAIL — cannot resolve `@/components/forms/ConsultationForm`.
 export default function Field({ id, label, error, required, children }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-ink text-sm font-medium">
-        {label}
-        {required && <span className="text-accent ml-0.5">*</span>}
-      </label>
+      {label && (
+        <label htmlFor={id} className="text-ink text-sm font-medium">
+          {label}
+          {required && <span className="text-accent ml-0.5">*</span>}
+        </label>
+      )}
       {children}
       {error && (
         <p id={`${id}-error`} className="text-accent text-xs">
