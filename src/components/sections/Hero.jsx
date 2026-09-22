@@ -2,6 +2,7 @@ import Image from "next/image";
 import Container from "@/components/layout/Container";
 import Heading from "@/components/ui/Heading";
 import Button from "@/components/ui/Button";
+import DraftTag from "@/components/ui/DraftTag";
 import TechnicalField from "@/components/ui/TechnicalField";
 import HeroGraphic from "@/components/ui/HeroGraphic";
 import FadeIn from "@/components/motion/FadeIn";
@@ -79,6 +80,7 @@ export default function Hero() {
               <p className="text-surface/75 mt-6 max-w-xl text-base leading-relaxed md:text-lg">
                 {hero.subtitle}
               </p>
+              <DraftTag className="mt-4" />
             </FadeIn>
 
             <FadeIn delay={0.46}>

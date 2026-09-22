@@ -1,6 +1,7 @@
 import Section from "@/components/layout/Section";
 import Heading from "@/components/ui/Heading";
 import Eyebrow from "@/components/ui/Eyebrow";
+import DraftTag from "@/components/ui/DraftTag";
 import PendingTag from "@/components/ui/PendingTag";
 import Reveal from "@/components/motion/Reveal";
 import Stagger, { StaggerItem } from "@/components/motion/Stagger";
@@ -12,6 +13,7 @@ export default function Trust() {
       <Reveal className="max-w-3xl">
         <Eyebrow>{trust.eyebrow}</Eyebrow>
         <Heading level={2}>{trust.title}</Heading>
+        <DraftTag className="mt-4" />
       </Reveal>
 
       <Stagger className="mt-12 grid gap-px md:grid-cols-2 lg:grid-cols-4">

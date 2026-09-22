@@ -99,3 +99,24 @@
     to { clip-path: inset(0 0 0 0); }
   }
 }
+
+/* Explicit reduced-motion end-states.
+   The global `animation-duration: 0.01ms` reset is NOT sufficient here: these
+   animations carry delays, and an element whose start state hides it (clipped
+   away, or stroke fully dashed out) stays hidden until its delay elapses.
+   Measured under prefers-reduced-motion before this existed:
+     hero grid  clip-path: inset(0px 100% 0px 0px)   → invisible
+     hero draw  stroke-dashoffset: 1400px            → invisible
+   Never rely on a duration override to produce a final state — set it. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-grid-in {
+    animation: none !important;
+    clip-path: none !important;
+  }
+
+  .hg-draw {
+    animation: none !important;
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

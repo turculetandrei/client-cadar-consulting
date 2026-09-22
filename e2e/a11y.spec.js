@@ -108,3 +108,34 @@ test("no unfilled placeholder leaks into a heading or title", async ({ page }) =
   }
   await expect(page).not.toHaveTitle(/\[completează/);
 });
+
+// The hero's entrance starts from a hidden state — the grid is clipped away
+// and the drawing's stroke is fully dashed out — and animates into view.
+// Under prefers-reduced-motion that start state must be replaced by the END
+// state, not merely sped up.
+//
+// This shipped broken once: the global `animation-duration: 0.01ms` reset was
+// assumed to be enough, but these animations carry delays, so a reduced-motion
+// visitor saw an EMPTY hero. Measured: clip-path inset(0 100% 0 0),
+// stroke-dashoffset 1400px. Both invisible.
+test("reduced motion shows the hero's final state, not its start state", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  // Deliberately short: a correct implementation needs no time at all.
+  await page.waitForTimeout(200);
+
+  const clip = await page.locator(".hero-grid-in").evaluate((el) => getComputedStyle(el).clipPath);
+  expect(clip, "hero grid must not be clipped away").toBe("none");
+
+  const offsets = await page
+    .locator(".hg-draw")
+    .evaluateAll((els) => els.map((el) => getComputedStyle(el).strokeDashoffset));
+  expect(offsets.length).toBeGreaterThan(0);
+  for (const off of offsets) {
+    expect(off, "hero drawing must be fully drawn").toBe("0px");
+  }
+
+  await ctx.close();
+});

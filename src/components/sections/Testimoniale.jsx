@@ -1,6 +1,7 @@
 import Section from "@/components/layout/Section";
 import Heading from "@/components/ui/Heading";
 import Eyebrow from "@/components/ui/Eyebrow";
+import DraftTag from "@/components/ui/DraftTag";
 import PendingTag from "@/components/ui/PendingTag";
 import Reveal from "@/components/motion/Reveal";
 import Stagger, { StaggerItem } from "@/components/motion/Stagger";
@@ -14,6 +15,7 @@ export default function Testimoniale() {
       <Reveal className="max-w-3xl">
         <Eyebrow>{testimoniale.eyebrow}</Eyebrow>
         <Heading level={2}>{testimoniale.title}</Heading>
+        <DraftTag className="mt-4" />
       </Reveal>
 
       <Stagger className="mt-12 grid gap-8 md:grid-cols-3">

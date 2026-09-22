@@ -1,6 +1,7 @@
 import Section from "@/components/layout/Section";
 import Heading from "@/components/ui/Heading";
 import Eyebrow from "@/components/ui/Eyebrow";
+import DraftTag from "@/components/ui/DraftTag";
 import Button from "@/components/ui/Button";
 import PendingTag from "@/components/ui/PendingTag";
 import ImageSlot from "@/components/ui/ImageSlot";
@@ -15,6 +16,7 @@ export default function Proiecte() {
         <Eyebrow>{proiecte.eyebrow}</Eyebrow>
         <Heading level={2}>{proiecte.title}</Heading>
         <p className="text-muted mt-4 text-base leading-relaxed">{proiecte.body}</p>
+        <DraftTag className="mt-4" />
       </Reveal>
 
       <Stagger className="mt-12 grid gap-8 md:grid-cols-3">

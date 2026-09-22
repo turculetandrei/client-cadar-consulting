@@ -1,6 +1,7 @@
 import Section from "@/components/layout/Section";
 import Heading from "@/components/ui/Heading";
 import Eyebrow from "@/components/ui/Eyebrow";
+import DraftTag from "@/components/ui/DraftTag";
 import TechnicalField from "@/components/ui/TechnicalField";
 import Reveal from "@/components/motion/Reveal";
 import BlueprintBuilding from "@/components/motion/BlueprintBuilding";
@@ -18,6 +19,7 @@ export default function Santier() {
           <Heading level={2} className="text-surface">
             Proiectele noastre se termină cu ceva construit
           </Heading>
+          <DraftTag className="mt-5" />
         </Reveal>
 
         <div className="mt-12 md:mt-16">

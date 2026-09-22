@@ -1,5 +1,6 @@
 import Section from "@/components/layout/Section";
 import Heading from "@/components/ui/Heading";
+import DraftTag from "@/components/ui/DraftTag";
 import Button from "@/components/ui/Button";
 import TechnicalField from "@/components/ui/TechnicalField";
 import Reveal from "@/components/motion/Reveal";
@@ -16,6 +17,7 @@ export default function FinalCta() {
         <p className="text-surface/75 mx-auto mt-4 max-w-xl text-base leading-relaxed">
           {finalCta.body}
         </p>
+        <DraftTag className="mt-5" />
         <div className="mt-8 flex justify-center">
           <Button as="a" href="#contact">
             {finalCta.cta}

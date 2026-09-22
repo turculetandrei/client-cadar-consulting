@@ -32,20 +32,24 @@ export const trust = {
       body: "12 ani de activitate în consultanță pentru fonduri nerambursabile, în proiecte de producție, agricultură și infrastructură.",
       demo: true,
     },
+    // These three are the client's own value propositions, restored
+    // WORD-FOR-WORD from cadarconsulting.ro. An earlier pass shortened the
+    // headings and reworded the bodies to fit a four-item band; that was an
+    // edit to client copy we had no mandate to make. Do not trim them again.
     {
       id: "expertiza",
-      label: "Expertiză",
-      body: "Consultanță adaptată nevoilor specifice ale fiecărui client, asigurând o abordare precisă și eficientă.",
+      label: "Expertiză Personalizată",
+      body: "Cadar Consulting oferă consultanță adaptată nevoilor specifice ale fiecărui client, asigurând o abordare precisă și eficientă.",
     },
     {
       id: "abordare",
-      label: "Abordare",
-      body: "Prin analize amănunțite și comunicare clară, garantăm înțelegerea completă a procesului și rezolvarea îndoielilor.",
+      label: "Angajament pentru Claritate și Detaliu",
+      body: "Prin analize amănunțite și comunicare clară, compania garantează înțelegerea completă a procesului și rezolvarea îndoielilor clientului.",
     },
     {
       id: "asistenta",
-      label: "Asistență",
-      body: "Soluții personalizate și asistență constantă pentru succesul în obținerea finanțării.",
+      label: "Soluții Customizate și Asistență Continuă",
+      body: "Cadar Consulting se dedică rezolvării provocărilor clienților cu soluții personalizate și asistență constantă pentru succesul în obținerea finanțării.",
     },
   ],
 };

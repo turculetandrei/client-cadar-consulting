@@ -173,3 +173,46 @@ describe("demo content stays labelled", () => {
     }
   });
 });
+
+// GUARD: the client's own words, verbatim from cadarconsulting.ro.
+//
+// An earlier pass shortened the Trust headings and reworded their bodies to
+// fit a four-item band. That was an edit to client copy we had no mandate to
+// make, and it was invisible — the page looked fine. This pins the exact
+// strings so the next "tidy up" fails the suite instead of shipping.
+describe("client copy is reproduced verbatim", () => {
+  const LIVE_VALUE_PROPS = [
+    [
+      "Expertiză Personalizată",
+      "Cadar Consulting oferă consultanță adaptată nevoilor specifice ale fiecărui client, asigurând o abordare precisă și eficientă.",
+    ],
+    [
+      "Angajament pentru Claritate și Detaliu",
+      "Prin analize amănunțite și comunicare clară, compania garantează înțelegerea completă a procesului și rezolvarea îndoielilor clientului.",
+    ],
+    [
+      "Soluții Customizate și Asistență Continuă",
+      "Cadar Consulting se dedică rezolvării provocărilor clienților cu soluții personalizate și asistență constantă pentru succesul în obținerea finanțării.",
+    ],
+  ];
+
+  it("keeps the three value propositions word-for-word", () => {
+    const real = homepage.trust.items.filter((i) => !i.demo);
+    expect(real).toHaveLength(3);
+    real.forEach((item, i) => {
+      const [label, body] = LIVE_VALUE_PROPS[i];
+      expect(item.label).toBe(label);
+      expect(item.body).toBe(body);
+    });
+  });
+
+  it("keeps the About paragraph word-for-word", async () => {
+    const despre = (await import("@/content/despre")).default;
+    expect(despre.body).toContain("La Cadar Consulting, înțelegem că fiecare beneficiar și proiect sunt unici.");
+    expect(despre.body).toContain("soluții tailor-made care să corespundă nevoilor dvs. specifice.");
+  });
+
+  it("keeps both phone numbers exactly", () => {
+    expect(site.phones).toEqual(["0771 193 001", "0754 870 869"]);
+  });
+});

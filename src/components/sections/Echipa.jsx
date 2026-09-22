@@ -1,6 +1,7 @@
 import Section from "@/components/layout/Section";
 import Heading from "@/components/ui/Heading";
 import Eyebrow from "@/components/ui/Eyebrow";
+import DraftTag from "@/components/ui/DraftTag";
 import PendingTag from "@/components/ui/PendingTag";
 import ImageSlot from "@/components/ui/ImageSlot";
 import Reveal from "@/components/motion/Reveal";
@@ -14,6 +15,7 @@ export default function Echipa() {
         <Eyebrow>{echipa.eyebrow}</Eyebrow>
         <Heading level={2}>{echipa.title}</Heading>
         <p className="text-muted mt-4 text-base leading-relaxed">{echipa.body}</p>
+        <DraftTag className="mt-4" />
       </Reveal>
 
       <Stagger className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
