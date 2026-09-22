@@ -106,7 +106,7 @@ Search the project for `[completează` to find every remaining one.
 
 **Do not replace these with plausible-looking fake values** (a made-up
 email, a made-up CUI/CIF, a made-up trade register number like
-`J40/1234/2020`). `tests/content.test.js` fails the build if it finds
+`J40/1234/2020`). `tests/content.test.js` fails `npm test` if it finds
 anything that looks like a real company identifier anywhere in
 `src/content/`. This is deliberate — a fabricated CUI or address is worse
 than a visible placeholder.
@@ -123,7 +123,7 @@ All colours are defined once, in the `@theme` block at the top of
 
 Change those eight values and the whole site re-skins. No component
 contains a literal colour value (not even `bg-white` / `text-black`) —
-`tests/tokens.test.js` fails the build if one is ever added, so `npm run
+`tests/tokens.test.js` fails `npm test` if one is ever added, so `npm run
 build` / `npm test` will catch a regression here immediately.
 
 Current values are sampled from the client's logo (`Logo.jpeg`), pending
@@ -161,10 +161,11 @@ the two logo files above; there is no `public/images/` directory.
 
 ## 9. Conventions a new dev must not break
 
-- **`"use client"` appears in exactly three places:** `src/components/motion/`,
-  `src/components/forms/`, and `src/components/layout/MobileMenu.jsx`.
-  `tests/motion-boundary.test.js` enforces this and fails the build if a
-  fourth location appears. Pages and sections are server components.
+- **`"use client"` appears in exactly four places:** `src/components/motion/`,
+  `src/components/forms/`, `src/components/layout/MobileMenu.jsx`, and
+  `src/components/layout/NavLinks.jsx`. `tests/motion-boundary.test.js`
+  enforces this and fails `npm test` if a fifth location appears. Pages and
+  sections are server components.
 - **Never attach sub-components as static properties on a client component**
   (e.g. `Stagger.Item`). A client component crossing the server/client
   boundary becomes a reference proxy with no static properties attached — a
@@ -173,8 +174,22 @@ the two logo files above; there is no `public/images/` directory.
   `StaggerItem`). This is enforced by a test (`tests/motion-boundary.test.js`)
   and previously caused a full page outage — do not reintroduce it from
   memory or convenience.
-- **All copy lives in `src/content/`.** Components contain no hardcoded
-  Romanian text.
+- **Section and page copy lives in `src/content/`** — headings, body text,
+  the service lists, nav labels, legal page bodies. Change those there, not
+  in components.
+  **Form chrome is still inline**: field labels, submit button labels, the
+  success messages and the GDPR consent sentence are hardcoded in
+  `ConsultationForm.jsx` / `CallbackForm.jsx`, and the consent sentence is
+  duplicated across both. `src/content/contact.js` exports a `consent` string
+  that nothing currently imports. If you reword consent text, change it in
+  **both** form files, or wire both to `contact.consent`.
+- **A `className` you pass to `Button`, `Card`, `Container` or `Section`
+  cannot reliably override that component's own base utilities.** Both are
+  plain classes of equal specificity, so whichever Tailwind emits later wins
+  — which is not the order you wrote them in. `className="hidden"` on a
+  `Button` silently does nothing, because `Button`'s base sets `inline-flex`.
+  Wrap the component in a `<span>`/`<div>` and put the overriding class
+  there instead.
 - **Romanian diacritics must be comma-below forms** (`ș` `ț`), never cedilla
   (`ş` `ţ`). `tests/content.test.js` enforces this.
 - **`npm run build` is part of the definition of done, not optional.** The

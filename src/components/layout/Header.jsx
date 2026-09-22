@@ -5,6 +5,7 @@ import MobileMenu from "./MobileMenu";
 import NavLinks from "./NavLinks";
 import Button from "@/components/ui/Button";
 import nav from "@/content/nav";
+import hero from "@/content/hero";
 import site from "@/content/site";
 
 export default function Header() {
@@ -29,9 +30,16 @@ export default function Header() {
         <NavLinks />
 
         <div className="flex items-center gap-2">
-          <Button as="a" href="#contact" className="hidden lg:inline-flex">
-            Doresc Consultanță
-          </Button>
+          {/* Hiding must happen on a WRAPPER, not via Button's className.
+              Button's base string already sets `inline-flex`, and Tailwind
+              emits `.inline-flex` after `.hidden`; at equal specificity the
+              later rule wins, so `className="hidden"` on a Button silently
+              does nothing. Same trap applies to Card/Container/Section. */}
+          <span className="hidden lg:block">
+            <Button as="a" href="#contact">
+              {hero.cta}
+            </Button>
+          </span>
           <MobileMenu items={nav} />
         </div>
       </Container>

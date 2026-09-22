@@ -24,8 +24,6 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* Offset for the sticky header so anchors don't land under it. */
-    scroll-padding-top: 5.5rem;
   }
 
   body {

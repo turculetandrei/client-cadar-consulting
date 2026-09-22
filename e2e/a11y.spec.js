@@ -42,9 +42,16 @@ test("all interactive targets are at least 44px tall", async ({ page }) => {
       // parent carries substantially more text than the link itself.
       .filter((el) => {
         if (getComputedStyle(el).display !== "inline") return true;
-        const own = (el.textContent || "").trim();
-        const parent = (el.parentElement?.textContent || "").trim();
-        return parent.length <= own.length + 10;
+        // Look at the link's IMMEDIATE text-node siblings, not the parent's
+        // aggregate text. Using parent.textContent would also count sibling
+        // ELEMENTS — so a row of short standalone links sharing one <nav> or
+        // <ul> would look like "surrounded by lots of prose" and get wrongly
+        // exempted. Only genuine prose adjacent to the link counts.
+        const siblingText = [...(el.parentElement?.childNodes ?? [])]
+          .filter((n) => n.nodeType === Node.TEXT_NODE)
+          .map((n) => n.textContent.trim())
+          .join("");
+        return siblingText.length <= 10;
       })
       .filter((el) => {
         // A checkbox/radio's hit area is its wrapping label, not the glyph.
@@ -60,14 +67,20 @@ test("all interactive targets are at least 44px tall", async ({ page }) => {
   expect(small, `targets under 44px: ${small.join(" | ")}`).toEqual([]);
 });
 
+// Targets #contact deliberately: it is the LAST section on the page, so it is
+// guaranteed below the fold on load without scrolling. Reveal uses
+// whileInView with amount 0.25, so without reduced motion its heading would
+// still be at opacity 0 here — which is what makes this assertion
+// discriminate. Pointing it at a section that could ever be above the fold
+// would make it pass in both states and prove nothing.
 test("reduced motion renders content immediately", async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: "reduce" });
   const page = await context.newPage();
   await page.goto("/");
 
-  await expect(page.locator("#servicii h2")).toBeVisible();
+  await expect(page.locator("#contact h2")).toBeVisible();
   const opacity = await page
-    .locator("#servicii h2")
+    .locator("#contact h2")
     .evaluate((el) => getComputedStyle(el).opacity);
   expect(Number(opacity)).toBe(1);
 

@@ -11,7 +11,7 @@ function walk(dir) {
 }
 
 describe("client/server boundary", () => {
-  it('confines "use client" to motion/ and forms/', () => {
+  it('confines "use client" to motion/, forms/, MobileMenu and NavLinks', () => {
     const offenders = walk("src")
       .filter((f) => /\.jsx?$/.test(f))
       .filter((f) => /^\s*["']use client["']/m.test(readFileSync(f, "utf8")))

@@ -20,7 +20,6 @@ export default function Services() {
               <div>
                 <span className="text-accent font-display text-2xl">{phase.step}</span>
                 <h3 className="text-h3 mt-1 font-medium">{phase.title}</h3>
-                <p className="text-muted mt-2 text-sm leading-relaxed">{phase.summary}</p>
               </div>
               <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
                 {phase.items.map((item) => (
