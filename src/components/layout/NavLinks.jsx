@@ -70,7 +70,10 @@ export default function NavLinks() {
             key={item.href}
             href={item.href}
             aria-current={isActive ? "location" : undefined}
-            className={`text-sm font-medium transition-colors ${
+            // py-1 is not spacing — it lifts the hit area from 20px to 28px so
+            // the link clears the 24px minimum target size (WCAG 2.5.8). The
+            // nav is items-center, so the taller box stays visually identical.
+            className={`flex items-center py-1 text-sm font-medium transition-colors ${
               isActive ? "text-accent" : "text-surface/75 hover:text-surface"
             }`}
           >

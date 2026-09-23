@@ -155,3 +155,47 @@ test("phase stations disclose their services on tap", async ({ browser }) => {
 
   await ctx.close();
 });
+
+// The drawer used to render INSIDE the header, which carries `backdrop-blur`.
+// backdrop-filter makes an element the containing block for its fixed
+// descendants, so `inset-0` resolved against the 80px header instead of the
+// viewport: the overlay covered only the header strip and its links landed as
+// navy-on-navy text on top of the hero. The old "drawer works" test above
+// passed throughout, because a 390x80 panel is still `toBeVisible()`.
+// Assert the geometry, not just visibility.
+test("the mobile drawer covers the whole viewport", async ({ page }) => {
+  const viewport = { width: 390, height: 844 };
+  await page.setViewportSize(viewport);
+  await page.goto("/");
+
+  await page.getByRole("button", { name: /deschide meniul/i }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+
+  const box = await dialog.boundingBox();
+  expect(box).toMatchObject({ x: 0, y: 0 });
+  expect(box.width).toBe(viewport.width);
+  expect(box.height).toBe(viewport.height);
+
+  // And nothing from the page behind it may show through: the point in the
+  // middle of the drawer must belong to the drawer.
+  const onTop = await page.evaluate(() => {
+    const el = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+    return Boolean(el?.closest('[role="dialog"]'));
+  });
+  expect(onTop).toBe(true);
+});
+
+// The drawer is `lg:hidden`. Widening past lg hides it in CSS, but the body
+// scroll lock it set has to come off too, or the desktop page is frozen.
+test("resizing to desktop with the drawer open releases the scroll lock", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  await page.getByRole("button", { name: /deschide meniul/i }).click();
+  await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+});
