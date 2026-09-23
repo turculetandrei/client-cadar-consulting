@@ -4,12 +4,12 @@ export default function Field({ id, label, error, required, children }) {
       {label && (
         <label htmlFor={id} className="text-ink text-sm font-medium">
           {label}
-          {required && <span className="text-accent ml-0.5">*</span>}
+          {required && <span className="text-label ml-0.5">*</span>}
         </label>
       )}
       {children}
       {error && (
-        <p id={`${id}-error`} className="text-accent text-xs">
+        <p id={`${id}-error`} className="text-label text-xs">
           {error}
         </p>
       )}

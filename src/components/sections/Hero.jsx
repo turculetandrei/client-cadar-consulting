@@ -23,7 +23,12 @@ export default function Hero() {
   const hasPhoto = Boolean(hero.image);
 
   return (
-    <section className="bg-brand-dark relative isolate overflow-hidden">
+    // data-tone is what switches --label/--annotation to their dark-ground
+    // values (see globals.css). The hero is not a <Section>, so without it the
+    // DraftTag below would inherit the light-band colour and sit at 2:1 on
+    // midnight. It also pairs with the adjacency rule, harmlessly: the band
+    // after the hero is never `brand`.
+    <section data-tone="brand" className="bg-brand-dark relative isolate overflow-hidden">
       {!hasPhoto && <TechnicalField className="hero-grid-in opacity-50" />}
 
       {hasPhoto && (

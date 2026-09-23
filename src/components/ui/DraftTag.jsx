@@ -15,7 +15,7 @@ export default function DraftTag({ className = "" }) {
   return (
     <span
       title="Text scris de noi — de confirmat cu clientul"
-      className={`border-muted/50 text-muted font-mono inline-flex items-center rounded-sm border border-dashed px-2 py-0.5 text-2xs uppercase tracking-[0.16em] ${className}`}
+      className={`border-annotation/50 text-annotation font-mono inline-flex items-center rounded-sm border border-dashed px-2 py-0.5 text-2xs uppercase tracking-[0.16em] ${className}`}
     >
       text propus
     </span>

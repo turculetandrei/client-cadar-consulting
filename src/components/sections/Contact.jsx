@@ -45,7 +45,7 @@ export default function Contact() {
           </dl>
         </div>
 
-        <Card className="bg-surface">
+        <Card data-tone="default" className="bg-surface">
           <CallbackForm />
         </Card>
       </Reveal>

@@ -8,10 +8,26 @@
   --color-brand-dark: #111b2f; /* Midnight — hero and deep bands */
   --color-accent: #c6a75e; /* Soft Gold — the single accent */
   --color-ink: #2a1b15; /* Espresso */
-  --color-muted: #8e887f; /* Rainy Mist */
+  /* Burnished Leather from the client's board (#603A2A), taken a shade
+     darker: at the board value the gold eyebrow lands at 4.26:1 on it, just
+     under AA. At this value it clears 4.5:1 and the two are indistinguishable. */
+  --color-earth: #593626;
+  /* Rainy Mist from the board is #8E887F, which measures 3.51:1 on white and
+     2.59:1 on the beige band — below AA, and this is the page's BODY colour,
+     not an accent. Darkened along the same hue to clear 4.5:1 on both light
+     grounds (6.43 on white, 4.75 on beige). It is never used on a dark band;
+     `--annotation` covers those. */
+  --color-muted: #635e56; /* Rainy Mist, darkened to AA */
   --color-surface: #ffffff;
   --color-surface-alt: #e8dcc8; /* Warm Beige */
   --color-line: #d4c9c7;
+
+  /* Band-relative colours. The values here are the light-band defaults; the
+     rules at the bottom of this file swap them per `data-tone`, so
+     `text-label` / `text-annotation` stay correct on every background
+     without a single call site knowing which band it is on. */
+  --color-label: var(--color-brand); /* eyebrows, mono numbers, required marks */
+  --color-annotation: var(--color-muted); /* the dashed scaffolding tags */
 
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-body: var(--font-inter), system-ui, sans-serif;
@@ -131,6 +147,34 @@
    first attempt. Unlayered declarations win over layered ones. */
 section[data-tone="default"] + section[data-tone="default"],
 section[data-tone="alt"] + section[data-tone="alt"],
-section[data-tone="brand"] + section[data-tone="brand"] {
+section[data-tone="brand"] + section[data-tone="brand"],
+section[data-tone="earth"] + section[data-tone="earth"] {
   padding-top: 0;
+}
+
+/* Small labels take their colour from the BAND they sit on, not from the call
+   site. Gold is the accent on a dark ground (6.2:1 on navy) and unreadable on
+   a light one (2.3:1 on white, 1.7:1 on beige) — so an eyebrow hard-coded to
+   `text-accent` is correct in half the page and broken in the other half, and
+   silently becomes broken the moment a section changes tone. Driving it from
+   `data-tone` makes that impossible to get wrong.
+   Unlayered for the same reason as the rule above: Tailwind's utilities layer
+   would otherwise win.
+
+   These match ANY element carrying data-tone, not just <section>, because the
+   band and the surface are not always the same thing: Servicii puts a navy
+   card on the beige band, and Contact puts a white card on the navy one. Tied
+   to the section alone, both came out label-on-its-own-colour — measured 1:1.
+   A nested surface re-declares its own tone and the light reset below takes
+   it back. */
+[data-tone="default"],
+[data-tone="alt"] {
+  --color-label: var(--color-brand);
+  --color-annotation: var(--color-muted);
+}
+
+[data-tone="brand"],
+[data-tone="earth"] {
+  --color-label: var(--color-accent);
+  --color-annotation: color-mix(in srgb, var(--color-surface) 75%, transparent);
 }

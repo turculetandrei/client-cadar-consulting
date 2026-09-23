@@ -9,7 +9,7 @@
 export default function PendingTag({ children = "exemplu", className = "" }) {
   return (
     <span
-      className={`border-accent/50 text-accent font-mono inline-flex items-center rounded-sm border border-dashed px-2 py-0.5 text-2xs uppercase tracking-[0.18em] ${className}`}
+      className={`border-annotation/50 text-annotation font-mono inline-flex items-center rounded-sm border border-dashed px-2 py-0.5 text-2xs uppercase tracking-[0.18em] ${className}`}
     >
       {children}
     </span>

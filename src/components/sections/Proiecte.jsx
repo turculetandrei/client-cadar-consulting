@@ -36,7 +36,7 @@ export default function Proiecte() {
 
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-center gap-3">
-                  <span className="text-accent font-mono text-xs tracking-[0.2em]">
+                  <span className="text-label font-mono text-xs tracking-[0.2em]">
                     {project.year} · {project.programme}
                   </span>
                   {(project.demo || project.pending) && (

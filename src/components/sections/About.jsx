@@ -7,7 +7,7 @@ import despre from "@/content/despre";
 
 export default function About() {
   return (
-    <Section id="despre" tone="alt">
+    <Section id="despre" tone="earth">
       <Reveal className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         {/* Drawn rather than photographed: the subject is the funding file Cadar
             produces, which says more about the work than the supplied stock
@@ -28,8 +28,8 @@ export default function About() {
 
         <div>
           <Eyebrow>{despre.eyebrow}</Eyebrow>
-          <Heading level={2}>{despre.title}</Heading>
-          <p className="text-muted mt-6 text-base leading-relaxed">{despre.body}</p>
+          <Heading level={2} className="text-surface">{despre.title}</Heading>
+          <p className="text-surface/75 mt-6 text-base leading-relaxed">{despre.body}</p>
         </div>
       </Reveal>
     </Section>

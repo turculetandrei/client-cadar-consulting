@@ -145,7 +145,7 @@ function Station({ phase, index, total, progress, reduced, isOpen, onOpen, onClo
 
       <motion.div style={{ opacity: lit }} className="lg:pt-12">
         {/* Dimension callout — the annotation layer that sells the drawing. */}
-        <span className="text-accent font-mono block text-xs tracking-[0.2em]">{phase.step}</span>
+        <span className="text-label font-mono block text-xs tracking-[0.2em]">{phase.step}</span>
 
         {/* Button inside the heading is the standard disclosure pattern: it
             keeps the document outline intact while giving keyboard and touch
@@ -163,8 +163,14 @@ function Station({ phase, index, total, progress, reduced, isOpen, onOpen, onClo
             // Full width and 44px min: on touch this button IS the tap
             // target for the whole station, so it has to be comfortably
             // hittable rather than just as tall as one line of text.
-            className={`text-brand hover:text-accent flex min-h-11 w-full items-center text-left transition-colors duration-200 ease-out ${
-              isOpen ? "text-accent" : ""
+            // Open/hover used to recolour this title to gold. On the white
+            // band that measured 2.31:1 at 25.6px, against the 3:1 that large
+            // text needs — the one piece of the page where the state change
+            // itself was the accessibility problem. The underline carries the
+            // state instead; the marker still scales and the panel still
+            // opens, so the affordance is if anything louder than before.
+            className={`text-brand decoration-accent flex min-h-11 w-full items-center text-left underline-offset-[6px] transition-all duration-200 ease-out hover:underline ${
+              isOpen ? "underline" : ""
             }`}
           >
             {phase.title}
@@ -173,7 +179,9 @@ function Station({ phase, index, total, progress, reduced, isOpen, onOpen, onClo
 
         <p className="text-muted mt-2 text-sm leading-relaxed">{phase.summary}</p>
 
-        <span className="text-muted/80 font-mono mt-4 block text-xs tracking-[0.12em]">
+        {/* No /80 here: muted is tuned to land at 4.75:1 on the beige band,
+            so fading it costs the margin it was given — measured 4.03:1. */}
+        <span className="text-muted font-mono mt-4 block text-xs tracking-[0.12em]">
           ╎ {phase.items.length} servicii
         </span>
 
@@ -201,7 +209,7 @@ function Station({ phase, index, total, progress, reduced, isOpen, onOpen, onClo
                 </li>
               ))}
               {rest > 0 && (
-                <li className="text-accent/80 font-mono text-2xs tracking-[0.12em]">
+                <li className="text-annotation font-mono text-2xs tracking-[0.12em]">
                   + încă {rest}
                 </li>
               )}

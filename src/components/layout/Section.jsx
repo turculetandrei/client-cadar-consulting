@@ -4,6 +4,7 @@ const TONES = {
   default: "bg-surface",
   alt: "bg-surface-alt",
   brand: "bg-brand text-surface",
+  earth: "bg-earth text-surface",
 };
 
 /**

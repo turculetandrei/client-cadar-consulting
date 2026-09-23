@@ -30,9 +30,9 @@ export default function Services() {
       <div className="mt-12 flex flex-col gap-6 md:gap-8">
         {servicii.phases.map((phase) => (
           <Reveal key={phase.id}>
-            <div className="bg-brand rounded-sm p-8 md:p-10 lg:grid lg:grid-cols-[minmax(0,17rem)_1fr] lg:gap-12">
+            <div data-tone="brand" className="bg-brand rounded-sm p-8 md:p-10 lg:grid lg:grid-cols-[minmax(0,17rem)_1fr] lg:gap-12">
               <div>
-                <span className="text-accent font-mono block text-xs tracking-[0.2em]">
+                <span className="text-label font-mono block text-xs tracking-[0.2em]">
                   {phase.step}
                 </span>
                 <h3 className="text-h3 text-surface mt-3 font-medium">{phase.title}</h3>

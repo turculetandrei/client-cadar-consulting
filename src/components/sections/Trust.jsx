@@ -9,7 +9,7 @@ import { trust } from "@/content/homepage";
 
 export default function Trust() {
   return (
-    <Section>
+    <Section tone="alt">
       <Reveal className="max-w-3xl">
         <Eyebrow>{trust.eyebrow}</Eyebrow>
         <Heading level={2}>{trust.title}</Heading>
@@ -20,7 +20,7 @@ export default function Trust() {
         {trust.items.map((item, i) => (
           <StaggerItem key={item.id}>
             <div className="border-line h-full border-t pt-6">
-              <span className="text-accent font-mono block text-xs tracking-[0.2em]">
+              <span className="text-label font-mono block text-xs tracking-[0.2em]">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="text-h3 text-brand mt-3 font-medium">{item.label}</h3>

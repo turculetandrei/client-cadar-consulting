@@ -90,7 +90,7 @@ export default function CallbackForm() {
       </Field>
 
       {serverError && (
-        <p role="alert" className="text-accent text-sm">
+        <p role="alert" className="text-label text-sm">
           {serverError}
         </p>
       )}
