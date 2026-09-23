@@ -7,7 +7,11 @@ const VARIANTS = {
   // For use on midnight/navy fields. A separate variant rather than a
   // className override: both are plain utilities of equal specificity, so an
   // override would depend on Tailwind's emit order rather than intent.
-  ghostOnDark: "text-surface/90 underline-offset-4 hover:text-surface hover:underline",
+  // Below md the hero CTAs stack/wrap and a bare text link beside the gold
+  // button reads as unfinished, so it gets a muted gold outline there. From
+  // md up it sits inline next to the primary and stays a plain link.
+  ghostOnDark:
+    "text-surface/90 underline-offset-4 border border-accent/55 hover:border-accent hover:text-surface hover:underline md:border-transparent md:hover:border-transparent",
 };
 
 export default function Button({
