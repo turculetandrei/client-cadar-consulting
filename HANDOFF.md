@@ -1,5 +1,79 @@
 # Predare — site Cadar Consulting
 
+Site-ul e gata ca design și ca cod. Ce a mai rămas e mai ales conținut de la
+client și o conectare de formular.
+
+---
+
+# Ce mai ai de făcut, Cristi
+
+- [ ] **Conectează formularul la ceva real.** Acum doar se preface că
+      trimite: omul vede „mulțumim", tu nu primești nimic, și nimic nu dă
+      eroare. *(detalii: [1.1](#11-formularele-nu-trimit-nimic--ăsta-e-primul-lucru))*
+
+- [ ] **Rezolvă `sharp` înainte de deploy.** Dacă instalezi fără
+      devDependencies, imaginile de pe site nu se mai optimizează.
+      *(detalii: [1.2](#12-sharp--poate-strica-imaginile-în-producție))*
+
+- [ ] **Cere clientului datele firmei:** email, adresă, CUI, textul politicii
+      de confidențialitate și textul termenilor și condițiilor.
+      *(unde se pun: [2](#2-ce-lipsește-și-trebuie-să-vină-de-la-client))*
+
+- [ ] **Cere clientului conținutul real:** 3 proiecte, datele echipei, 3
+      testimoniale, logo-urile clienților și 6 fotografii pentru locurile
+      marcate pe pagină. *(listă completă: [2](#2-ce-lipsește-și-trebuie-să-vină-de-la-client))*
+
+- [ ] **Treci cu clientul prin textele cu badge „TEXT PROPUS".** Sunt scrise
+      de noi, nu de el — decideți împreună dacă rămân sau se rescriu.
+      *(listă: [4](#4-text-scris-de-noi--neaprobat-de-client))*
+
+- [ ] **Înainte de lansare, scoate datele demo.** Cifra din „Experiență",
+      proiectele, echipa și testimonialele sunt inventate și au badge „DATE
+      DEMO" pe pagină. *(cum se înlocuiesc corect: [3](#3-conținut-inventat-de-noi--trebuie-înlocuit-înainte-de-lansare))*
+
+Atât. Restul documentului e referință tehnică — deschide-l când ai nevoie de
+un detaliu anume, nu trebuie citit cap-coadă.
+
+**Două lucruri de reținut fără să citești mai departe:** nu completa golurile
+cu date care par reale dar sunt inventate (`npm test` te oprește, intenționat),
+și rulează `npm run build` după orice modificare de componentă — testele
+unitare singure nu prind tot.
+
+---
+
+# Site-ul e deja online
+
+**https://cadar-consulting.vercel.app**
+
+E public, oricine cu linkul îl poate deschide. Există ca să poată fi arătat
+clientului — nu e lansarea finală.
+
+| | |
+|---|---|
+| Cont Vercel | `andreiturculet-5227` (personal, Turculet Andrei) |
+| Proiect | `cadar-consulting` |
+| Deploy nou | `vercel deploy --prod` din folderul proiectului |
+
+**⚠ Formularele de pe site-ul live NU trimit nimic.** Vezi punctul 1.1.
+Oricine completează acum formularul vede mesaj de mulțumire iar datele se
+pierd. Pentru o demonstrație de design e acceptabil; dacă linkul ajunge la
+cineva care îl tratează ca pe un site real, e o problemă.
+
+**Capcană la deploy:** deployment-urile de tip *preview* sunt protejate cu
+Vercel SSO — cine primește un link de preview ajunge pe o pagină de login, nu
+pe site. Doar *production* (`--prod`) e public. Primul deploy a fost preview
+și linkul era complet inutil pentru partajare, deși site-ul se construise
+corect.
+
+**Dacă primești proiectul ca arhivă zip:** folderul `.vercel/` și fișierul
+`.env.local` sunt în `.gitignore`, deci **nu ajung în zip**. Proiectul nu va
+fi legat de Vercel la tine. Rulezi `vercel link` și îl conectezi la contul
+vostru — sau faci deploy unde vrei, nu e nimic specific Vercel în cod.
+
+---
+
+# Ca să pornești proiectul
+
 Next.js (App Router), JavaScript, Tailwind v4, Motion. Doar frontend — zero
 backend, zero bază de date, zero apeluri API în acest proiect.
 
@@ -10,6 +84,14 @@ npm run build    # build de producție
 npm test         # teste unitare
 npm run e2e      # teste de browser (responsive + accesibilitate)
 ```
+
+---
+---
+
+# Referință tehnică
+
+De aici în jos sunt detaliile. Nu e nevoie să le citești pe toate — intră
+direct la punctul care te interesează.
 
 ---
 
@@ -202,8 +284,20 @@ acum douăzeci de minute. Nu pune `true` înapoi.
   nu se mai randează („Element type is invalid"). Folosește export separat
   (`StaggerItem`). A costat deja o pagină complet albă.
 - **Culorile, într-un singur loc:** blocul `@theme` din
-  `src/app/globals.css`, 8 variabile. Zero culori literale în componente —
+  `src/app/globals.css`, 11 variabile. Zero culori literale în componente —
   nici măcar `bg-white`. Testul blochează asta.
+- **`--color-label` și `--color-annotation` se schimbă după bandă.** Aurul
+  are 6.2:1 pe bleumarin și 1.7:1 pe crem — deci un eyebrow scris
+  `text-accent` e corect pe jumătate din pagină și ilizibil pe cealaltă.
+  Regulile de la finalul lui `globals.css` le comută după `data-tone`, așa
+  că `text-label` / `text-annotation` sunt corecte oriunde. Dacă pui o
+  suprafață de altă culoare *în interiorul* unei benzi (cardul bleumarin din
+  Servicii, formularul alb din Contact), pune-i propriul `data-tone` — fără
+  el iese text pe fix culoarea lui, măsurat 1:1.
+- **Nu folosi aurul ca text pe fundal deschis.** `tests/tokens.test.js`
+  verifică perechile de contrast citind hex-urile direct din CSS, inclusiv
+  faptul că aurul *rămâne* sub prag pe alb și crem — adică de ce există
+  `--color-label`.
 - **Fonturile trebuie să păstreze `latin-ext`** în `layout.jsx`. Fără el,
   diacriticele românești cad pe alt font, în mijlocul cuvintelor, fără nicio
   eroare.
@@ -216,6 +310,15 @@ acum douăzeci de minute. Nu pune `true` înapoi.
   cauza asta.
 - **Breakpoint-uri structurale doar la `md:` și `lg:`.** `sm:` doar pentru
   ajustări mici.
+
+## Meniul de pe mobil
+
+Panoul se randează cu `createPortal` în `document.body`, **nu** în header.
+Header-ul are `backdrop-blur`, iar `backdrop-filter` face elementul containing
+block pentru descendenții `position: fixed` — aceeași capcană ca `transform` și
+`filter`. Randat în header, panoul avea 390×80 într-un ecran de 390×844:
+fundalul acoperea doar banda header-ului, iar link-urile cădeau bleumarin pe
+bleumarin peste hero. Nu-l muta înapoi și nu „rezolva" scoțând blur-ul.
 
 ## Animații
 
