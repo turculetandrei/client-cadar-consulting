@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import nav from "@/content/nav";
+import { sectionHref } from "@/lib/nav-href";
 
 // The sticky header is h-20 (5rem / 80px). A section isn't really "current"
 // until it has cleared that header, so the observation band starts below it
@@ -68,7 +69,7 @@ export default function NavLinks() {
         return (
           <a
             key={item.href}
-            href={item.href}
+            href={sectionHref(item.href)}
             aria-current={isActive ? "location" : undefined}
             // py-1 is not spacing — it lifts the hit area from 20px to 28px so
             // the link clears the 24px minimum target size (WCAG 2.5.8). The

@@ -199,3 +199,66 @@ test("resizing to desktop with the drawer open releases the scroll lock", async 
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
 });
+
+// The nav entries are stored as bare ids ("#servicii") because the scroll-spy
+// hands them to querySelector. As LINKS those only resolve on the homepage —
+// from Termeni or Politica de confidențialitate there is no such id on the
+// page, so every nav item was a link to nothing: enabled-looking, silent, no
+// clue why. Reported from the live site. Both the desktop nav and the drawer
+// go through sectionHref now, and this covers both.
+for (const page_ of ["/termeni", "/politica-de-confidentialitate"]) {
+  test(`desktop nav reaches homepage sections from ${page_}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(page_);
+
+    await page.locator("header nav").first().getByRole("link", { name: "Servicii" }).click();
+    await page.waitForURL(/\/#servicii$/);
+    await waitForScrollToSettle(page);
+
+    const heading = page.locator("#servicii h2").first();
+    await expect(heading).toBeInViewport();
+  });
+}
+
+test("the mobile drawer reaches homepage sections from a legal page", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/termeni");
+
+  await page.getByRole("button", { name: /deschide meniul/i }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+
+  await dialog.getByRole("link", { name: "Despre noi" }).click();
+  await page.waitForURL(/\/#despre$/);
+  await waitForScrollToSettle(page);
+
+  await expect(page.locator("#despre h2").first()).toBeInViewport();
+});
+
+// The same link on the homepage must stay a same-document jump: "/#servicii"
+// from "/" is a fragment, not a navigation, so nothing about the existing
+// behaviour may change there.
+test("the prefixed hash still scrolls in place on the homepage", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+
+  const href = await page
+    .locator("header nav")
+    .first()
+    .getByRole("link", { name: "Servicii" })
+    .getAttribute("href");
+  expect(href).toBe("/#servicii");
+
+  await page.locator("header nav").first().getByRole("link", { name: "Servicii" }).click();
+  await waitForScrollToSettle(page);
+
+  const sectionTop = await page
+    .locator("#servicii")
+    .evaluate((el) => el.getBoundingClientRect().top);
+  const headerBottom = await page
+    .locator("header")
+    .evaluate((el) => el.getBoundingClientRect().bottom);
+
+  expect(sectionTop).toBeGreaterThanOrEqual(headerBottom - 1);
+  expect(sectionTop - headerBottom).toBeLessThan(40);
+});

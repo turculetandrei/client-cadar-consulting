@@ -8,6 +8,7 @@ import Button from "@/components/ui/Button";
 import TechnicalField from "@/components/ui/TechnicalField";
 import site from "@/content/site";
 import hero from "@/content/hero";
+import { sectionHref } from "@/lib/nav-href";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])';
 
@@ -170,7 +171,7 @@ export default function MobileMenu({ items }) {
                 {items.map((item, i) => (
                   <motion.a
                     key={item.href}
-                    href={item.href}
+                    href={sectionHref(item.href)}
                     onClick={close}
                     initial={reduced ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -201,7 +202,7 @@ export default function MobileMenu({ items }) {
               {/* mt-auto pins this to the bottom on a tall screen and simply
                   follows the links on a short one. */}
               <div className="mt-auto pt-12">
-                <Button as="a" href="#contact" onClick={close} className="w-full">
+                <Button as="a" href={sectionHref("#contact")} onClick={close} className="w-full">
                   {hero.cta}
                 </Button>
 
