@@ -20,6 +20,8 @@
 // Items marked `pending: true` with a `[completează]` value are still
 // genuinely empty — search for "completează" to find them.
 
+import allProjects from "./proiecte";
+
 const PENDING = "[completează]";
 
 export const trust = {
@@ -59,53 +61,9 @@ export const proiecte = {
   title: "Proiecte finanțate cu sprijinul Cadar Consulting",
   body: "Exemple din proiectele pe care le-am însoțit de la eligibilitate până la predare.",
   cta: "Ai un proiect similar?",
-  items: [
-    {
-      id: "exemplu-1",
-      title: "Modernizarea unei hale de producție",
-      client: "Client Exemplu SRL",
-      domain: "Producție",
-      programme: "POR 2021–2027",
-      year: "2023",
-      value: "1,2 mil. €",
-      summary:
-        "Retehnologizarea liniei de fabricație și creșterea capacității de producție cu 40%, de la verificarea eligibilității până la cererea finală de plată.",
-      image: null,
-      imageAlt: "",
-      graphic: "hall",
-      demo: true,
-    },
-    {
-      id: "exemplu-2",
-      title: "Dotarea unei ferme vegetale",
-      client: "Beneficiar Demo 02",
-      domain: "Agricultură",
-      programme: "AFIR",
-      year: "2024",
-      value: "0,68 mil. €",
-      summary:
-        "Achiziția de utilaje agricole și sistem de irigații, incluzând întreaga procedură de achiziție și monitorizarea implementării.",
-      image: null,
-      imageAlt: "",
-      graphic: "field",
-      demo: true,
-    },
-    {
-      id: "exemplu-3",
-      title: "Centru logistic regional",
-      client: "Client Exemplu 03 SRL",
-      domain: "Logistică",
-      programme: "PNRR",
-      year: "2022",
-      value: "2,1 mil. €",
-      summary:
-        "Construcția unui depozit și a infrastructurii aferente, cu coordonarea proiectului tehnic, a avizelor și a corespondenței cu constructorul.",
-      image: null,
-      imageAlt: "",
-      graphic: "depot",
-      demo: true,
-    },
-  ],
+  // The homepage shows the first three of the full list in
+  // src/content/proiecte.js — edit projects there, not here.
+  items: allProjects.slice(0, 3),
 };
 
 export const echipa = {

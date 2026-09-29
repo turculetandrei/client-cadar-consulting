@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Container from "./Container";
 import site from "@/content/site";
+import nav from "@/content/nav";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -9,7 +10,7 @@ export default function Footer() {
   return (
     <footer className="border-line bg-surface-alt border-t">
       <Container className="py-12 md:py-16">
-        <div className="grid gap-10 md:grid-cols-3">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <Image
               src="/logo/logo-full.png"
@@ -20,6 +21,22 @@ export default function Footer() {
             />
             <p className="text-muted mt-4 text-sm">{site.tagline}</p>
           </div>
+
+          <nav aria-label="Pagini" className="text-sm">
+            <h2 className="text-ink mb-3 text-sm font-semibold">Pagini</h2>
+            <ul className="text-muted flex flex-col gap-2">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="hover:text-brand inline-flex min-h-11 items-center transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <div className="text-sm">
             <h2 className="text-ink mb-3 text-sm font-semibold">Contact</h2>

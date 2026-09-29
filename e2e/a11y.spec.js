@@ -55,10 +55,15 @@ test("all interactive targets are at least 44px tall", async ({ page }) => {
       })
       .filter((el) => {
         // A checkbox/radio's hit area is its wrapping label, not the glyph.
+        // A card title link stretches its ::after over the whole card, so
+        // the card is what a finger hits, not the line of title text.
+        const stretched = getComputedStyle(el, "::after").position === "absolute";
         const box =
           (el.type === "checkbox" || el.type === "radio") && el.closest("label")
             ? el.closest("label")
-            : el;
+            : stretched && el.closest("article")
+              ? el.closest("article")
+              : el;
         return box.getBoundingClientRect().height < 44;
       })
       .map((el) => `${el.tagName}: ${(el.textContent || "").trim().slice(0, 40)}`);

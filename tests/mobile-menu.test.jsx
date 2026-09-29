@@ -4,8 +4,8 @@ import { describe, it, expect, afterEach } from "vitest";
 import MobileMenu from "@/components/layout/MobileMenu";
 
 const items = [
-  { href: "#despre", label: "Despre" },
-  { href: "#contact", label: "Contact" },
+  { href: "/despre", label: "Despre" },
+  { href: "/contact", label: "Contact" },
 ];
 
 afterEach(() => {

@@ -53,14 +53,16 @@ test("desktop nav is hidden on mobile and the drawer works", async ({ page }) =>
 
   await dialog.getByRole("link", { name: "Servicii" }).click();
   await expect(dialog).toBeHidden();
-  await expect(page).toHaveURL(/#servicii$/);
+  await expect(page).toHaveURL(/\/servicii$/);
 });
 
 test("anchor targets are not hidden under the sticky header", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
 
-  await page.getByRole("link", { name: "Servicii" }).first().click();
+  // The hero's secondary CTA is the homepage's in-page jump to #servicii;
+  // the header nav now leads to the /servicii page instead.
+  await page.getByRole("link", { name: "Vezi serviciile" }).click();
   await waitForScrollToSettle(page);
 
   const headerBottom = await page
@@ -89,23 +91,19 @@ test("anchor targets are not hidden under the sticky header", async ({ page }) =
   expect(headingTop).toBeLessThan(600);
 });
 
-test("nav links get a scroll-spy active state", async ({ page }) => {
+// The nav leads to pages now, not homepage sections, so "current" is the page
+// you are on — and stays lit on the pages below it.
+test("the nav marks the current page", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
-  await page.waitForLoadState("networkidle");
-
   const desktopNav = page.locator("header nav").first();
 
-  // Still up in the Hero — nothing above the fold has an id, so no link
-  // should be marked as the current location.
-  await expect(desktopNav.locator("a[aria-current='location']")).toHaveCount(0);
+  await page.goto("/");
+  await expect(desktopNav.locator("a[aria-current='page']")).toHaveCount(0);
 
-  await page.locator("#servicii").scrollIntoViewIfNeeded();
-  await waitForScrollToSettle(page);
-
-  const active = desktopNav.locator("a[aria-current='location']");
+  await page.goto("/proiecte/exemplu-hala-productie");
+  const active = desktopNav.locator("a[aria-current='page']");
   await expect(active).toHaveCount(1);
-  await expect(active).toHaveText("Servicii");
+  await expect(active).toHaveText("Proiecte");
 });
 
 // The optional services were behind an accordion; the client asked for them
@@ -200,27 +198,20 @@ test("resizing to desktop with the drawer open releases the scroll lock", async 
   await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
 });
 
-// The nav entries are stored as bare ids ("#servicii") because the scroll-spy
-// hands them to querySelector. As LINKS those only resolve on the homepage —
-// from Termeni or Politica de confidențialitate there is no such id on the
-// page, so every nav item was a link to nothing: enabled-looking, silent, no
-// clue why. Reported from the live site. Both the desktop nav and the drawer
-// go through sectionHref now, and this covers both.
-for (const page_ of ["/termeni", "/politica-de-confidentialitate"]) {
-  test(`desktop nav reaches homepage sections from ${page_}`, async ({ page }) => {
+// Every nav entry is a page, so it must work the same from anywhere — the
+// original bug here was nav links that only resolved on the homepage.
+for (const from of ["/", "/termeni", "/proiecte/exemplu-hala-productie"]) {
+  test(`desktop nav reaches Servicii from ${from}`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(page_);
+    await page.goto(from);
 
     await page.locator("header nav").first().getByRole("link", { name: "Servicii" }).click();
-    await page.waitForURL(/\/#servicii$/);
-    await waitForScrollToSettle(page);
-
-    const heading = page.locator("#servicii h2").first();
-    await expect(heading).toBeInViewport();
+    await page.waitForURL(/\/servicii$/);
+    await expect(page.locator("h1")).toHaveText("Servicii");
   });
 }
 
-test("the mobile drawer reaches homepage sections from a legal page", async ({ page }) => {
+test("the mobile drawer reaches a page from a legal page", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/termeni");
 
@@ -229,36 +220,17 @@ test("the mobile drawer reaches homepage sections from a legal page", async ({ p
   await expect(dialog).toBeVisible();
 
   await dialog.getByRole("link", { name: "Despre noi" }).click();
-  await page.waitForURL(/\/#despre$/);
-  await waitForScrollToSettle(page);
-
-  await expect(page.locator("#despre h2").first()).toBeInViewport();
+  await page.waitForURL(/\/despre$/);
+  await expect(page.locator("h1")).toHaveText("Despre noi");
 });
 
-// The same link on the homepage must stay a same-document jump: "/#servicii"
-// from "/" is a fragment, not a navigation, so nothing about the existing
-// behaviour may change there.
-test("the prefixed hash still scrolls in place on the homepage", async ({ page }) => {
+// The client approved the homepage as it is: its own CTAs keep scrolling in
+// place rather than leaving for the new pages.
+test("the homepage CTAs still scroll within the page", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
 
-  const href = await page
-    .locator("header nav")
-    .first()
-    .getByRole("link", { name: "Servicii" })
-    .getAttribute("href");
-  expect(href).toBe("/#servicii");
-
-  await page.locator("header nav").first().getByRole("link", { name: "Servicii" }).click();
-  await waitForScrollToSettle(page);
-
-  const sectionTop = await page
-    .locator("#servicii")
-    .evaluate((el) => el.getBoundingClientRect().top);
-  const headerBottom = await page
-    .locator("header")
-    .evaluate((el) => el.getBoundingClientRect().bottom);
-
-  expect(sectionTop).toBeGreaterThanOrEqual(headerBottom - 1);
-  expect(sectionTop - headerBottom).toBeLessThan(40);
+  const hero = page.locator("main section").first();
+  await expect(hero.getByRole("link", { name: "Vezi serviciile" })).toHaveAttribute("href", "#servicii");
+  await expect(hero.getByRole("link", { name: "Doresc Consultanță" })).toHaveAttribute("href", "#contact");
 });

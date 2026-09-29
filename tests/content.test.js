@@ -4,6 +4,8 @@ import path from "node:path";
 import servicii from "@/content/servicii";
 import site from "@/content/site";
 import * as homepage from "@/content/homepage";
+import proiecte from "@/content/proiecte";
+import articole from "@/content/articole";
 
 const CEDILLA = /[şţŞŢ]/; // ş ţ Ş Ţ — forbidden
 
@@ -214,5 +216,85 @@ describe("client copy is reproduced verbatim", () => {
 
   it("keeps both phone numbers exactly", () => {
     expect(site.phones).toEqual(["0771 193 001", "0754 870 869"]);
+  });
+});
+
+// GUARD: /proiecte and /articole carry the same kind of invented content as
+// the homepage, at far greater length — a full project page of convincing
+// detail, or an article that reads like the firm's own advice. The flag is
+// what renders the badge, the page banner and the `noindex` tag, so it gets
+// the same protection.
+describe("project and article pages stay labelled", () => {
+  const DEMO_CLIENT = /Exemplu|Demo/;
+
+  it("flags every project with an invented client", () => {
+    for (const project of proiecte) {
+      if (DEMO_CLIENT.test(project.client)) {
+        expect(project.demo, `project not flagged: ${project.slug}`).toBe(true);
+      }
+    }
+  });
+
+  it("gives demo entries, and only demo entries, an exemplu- slug", () => {
+    for (const entry of [...proiecte, ...articole]) {
+      expect(entry.slug.startsWith("exemplu-"), entry.slug).toBe(entry.demo === true);
+    }
+  });
+
+  it("flags every article while the client has approved none of them", () => {
+    // Remove an article's flag only once the client has written or approved
+    // its text. Until then every one is ours.
+    for (const article of articole) {
+      expect(article.demo, `article not flagged: ${article.slug}`).toBe(true);
+    }
+  });
+
+  it("puts no invented person's name on an article", () => {
+    for (const article of articole) {
+      expect(article.author).toBe("Echipa Cadar Consulting");
+    }
+  });
+});
+
+describe("project and article content", () => {
+  it("uses unique, URL-safe slugs", () => {
+    for (const list of [proiecte, articole]) {
+      const slugs = list.map((e) => e.slug);
+      expect(new Set(slugs).size).toBe(slugs.length);
+      for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    }
+  });
+
+  it("shows the first three projects on the homepage, from the same list", () => {
+    expect(homepage.proiecte.items).toEqual(proiecte.slice(0, 3));
+  });
+
+  it("points every project only at phases and testimonials that exist", () => {
+    const phaseIds = servicii.phases.map((p) => p.id);
+    const quoteIds = homepage.testimoniale.items.map((t) => t.id);
+    for (const project of proiecte) {
+      expect(project.phases.length).toBeGreaterThan(0);
+      for (const id of project.phases) expect(phaseIds).toContain(id);
+      if (project.testimonial) expect(quoteIds).toContain(project.testimonial);
+    }
+  });
+
+  it("gives every project the fields its page renders", () => {
+    for (const project of proiecte) {
+      for (const field of ["title", "client", "domain", "programme", "year", "value", "summary", "challenge"]) {
+        expect(project[field], `${project.slug}.${field}`).toBeTruthy();
+      }
+      expect(project.solution.length).toBeGreaterThan(0);
+      expect(project.results.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("uses only block types the article renderer knows, and ISO dates", () => {
+    const KNOWN = ["p", "h2", "list", "quote"];
+    for (const article of articole) {
+      expect(article.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(Number.isNaN(Date.parse(article.date))).toBe(false);
+      for (const block of article.body) expect(KNOWN).toContain(block.type);
+    }
   });
 });

@@ -5,7 +5,6 @@ import MobileMenu from "./MobileMenu";
 import NavLinks from "./NavLinks";
 import Button from "@/components/ui/Button";
 import nav from "@/content/nav";
-import { sectionHref } from "@/lib/nav-href";
 import hero from "@/content/hero";
 import site from "@/content/site";
 
@@ -37,7 +36,7 @@ export default function Header() {
               later rule wins, so `className="hidden"` on a Button silently
               does nothing. Same trap applies to Card/Container/Section. */}
           <span className="hidden lg:block">
-            <Button as="a" href={sectionHref("#contact")}>
+            <Button as="a" href="/contact">
               {hero.cta}
             </Button>
           </span>
