@@ -11,7 +11,7 @@ const VARIANTS = {
   // button reads as unfinished, so it gets a muted gold outline there. From
   // md up it sits inline next to the primary and stays a plain link.
   ghostOnDark:
-    "text-surface/90 underline-offset-4 border border-accent/55 hover:border-accent hover:text-surface hover:underline md:border-transparent md:hover:border-transparent",
+    "text-surface/90 underline-offset-4 border border-accent/55 hover:border-accent hover:text-surface hover:underline md:border-accent/0 md:hover:border-accent/0",
 };
 
 export default function Button({
